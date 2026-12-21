@@ -5,5 +5,5 @@ compatibility_date = "2026-12-11"
 [[d1_databases]]
 binding = "DB"
 database_name = "2717-content"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "d96baab9-5cc9-49d1-8d33-f8b90d8ad4d4"
 migrations_dir = "migrations"

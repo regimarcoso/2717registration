@@ -1,0 +1,160 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>2717 Admin | Registrations</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif}
+    header{padding:22px 5%;border-bottom:1px solid #333;display:flex;justify-content:space-between;align-items:center;gap:15px}
+    main{max-width:1250px;margin:auto;padding:35px 5%}
+    h1{font-size:clamp(26px,4vw,42px);text-transform:uppercase}
+    p{color:#aaa;line-height:1.6}
+    a{color:#fff}
+    button{padding:11px 16px;background:#fff;color:#080808;border:0;font-weight:bold;cursor:pointer}
+    .secondary{background:transparent;color:#fff;border:1px solid #666}
+    .status{color:#aaa;margin:15px 0}
+    .table-wrap{overflow-x:auto;border:1px solid #444;margin-top:20px}
+    table{width:100%;border-collapse:collapse;min-width:950px}
+    th,td{text-align:left;padding:13px;border-bottom:1px solid #333;font-size:12px;vertical-align:top}
+    th{background:#171717;color:#ddd;text-transform:uppercase;letter-spacing:1px}
+    td{color:#ccc}
+    tr:hover td{background:#111}
+    .pill{display:inline-block;padding:5px 8px;border:1px solid #555;font-size:10px;text-transform:uppercase}
+    .details{white-space:normal;min-width:190px;line-height:1.6}
+    .empty{padding:25px;border:1px solid #444;color:#aaa}
+    @media(max-width:650px){header{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <strong style="font-size:22px">2717 ADMIN</strong>
+      <div style="font-size:11px;color:#999">Membership registrations</div>
+    </div>
+    <div>
+      <a href="admin.html">Content manager</a>
+      &nbsp; · &nbsp;
+      <a href="gym.html">View gym</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>Membership registrations</h1>
+    <p>Private registration records submitted through the 2717 website.</p>
+    <button id="refresh">Refresh registrations</button>
+    <div class="status" id="status" role="status" aria-live="polite">Checking admin session...</div>
+    <div id="results"></div>
+  </main>
+
+  <script>
+    const statusEl = document.getElementById("status");
+    const resultsEl = document.getElementById("results");
+
+    function esc(value) {
+      return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[c]));
+    }
+
+    async function api(path) {
+      const response = await fetch("/api/" + path, {
+        credentials: "same-origin",
+        cache: "no-store"
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        const error = new Error(data.error || "Request failed");
+        error.status = response.status;
+        throw error;
+      }
+
+      return data;
+    }
+
+    function dateLabel(value) {
+      if (!value) return "";
+      const d = new Date(value);
+      return Number.isNaN(d.getTime()) ? esc(value) : d.toLocaleString();
+    }
+
+    function render(rows) {
+      if (!rows.length) {
+        resultsEl.innerHTML = '<div class="empty">No membership registrations have been submitted yet.</div>';
+        return;
+      }
+
+      resultsEl.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID / Date</th>
+                <th>Member</th>
+                <th>Contact</th>
+                <th>Address</th>
+                <th>Membership</th>
+                <th>Member email</th>
+                <th>Admin email</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(r => `
+                <tr>
+                  <td>#${esc(r.id)}<br>${dateLabel(r.created_at)}</td>
+                  <td class="details">
+                    <strong>${esc(r.first_name)} ${esc(r.last_name)}</strong><br>
+                    DOB: ${esc(r.date_of_birth)}
+                  </td>
+                  <td class="details">
+                    ${esc(r.email)}<br>${esc(r.mobile)}
+                  </td>
+                  <td class="details">
+                    ${esc(r.address)}<br>
+                    ${esc(r.suburb)}, ${esc(r.city)}<br>
+                    ${esc(r.postcode)}, ${esc(r.country)}
+                  </td>
+                  <td class="details">${esc(r.membership)}</td>
+                  <td><span class="pill">${esc(r.email_status)}</span></td>
+                  <td><span class="pill">${esc(r.admin_email_status)}</span></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    async function load() {
+      statusEl.textContent = "Loading registrations...";
+      resultsEl.innerHTML = "";
+
+      try {
+        const data = await api("admin/registrations");
+        render(data.registrations || []);
+        statusEl.textContent =
+          `${(data.registrations || []).length} registration record(s) loaded.`;
+      } catch (error) {
+        if (error.status === 401 || error.status === 403) {
+          statusEl.textContent = "Please sign in through the admin page first.";
+          window.location.href = "admin.html";
+          return;
+        }
+
+        statusEl.textContent = error.message;
+      }
+    }
+
+    document.getElementById("refresh").addEventListener("click", load);
+    load();
+  </script>
+</body>
+</html>

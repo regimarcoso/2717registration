@@ -1,246 +1,211 @@
+
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Join 2717 | Membership Registration</title>
-  <meta name="description" content="Register for a 2717 Gym membership.">
+  <meta name="description" content="Register your interest in joining 2717 Gym.">
   <style>
-    :root {
-      --bg: #080808;
-      --panel: #151515;
-      --white: #f7f7f5;
-      --line: #383838
-    }
-
-    * {
-      box-sizing: border-box
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--white);
-      font-family: Arial, sans-serif
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none
-    }
-
-    header {
-      height: 95px;
-      min-height: 95px;
-      padding: 0 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #080808;
-      border-bottom: 1px solid #333
-    }
-
-    .logo {
-      width: 285px;
-      height: 88px;
-      object-fit: contain;
-      object-position: left center
-    }
-
-    nav a {
-      font-size: 10px;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      color: #ccc;
-      font-weight: bold
-    }
-
-    main {
-      max-width: 1050px;
-      margin: auto;
-      padding: 65px 6% 90px
-    }
-
-    .eyebrow {
-      font-size: 10px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: #aaa;
-      font-weight: bold
-    }
-
-    h1 {
-      font-size: clamp(38px, 7vw, 70px);
-      line-height: .95;
-      letter-spacing: -3px;
-      text-transform: uppercase;
-      margin: 16px 0
-    }
-
-    p {
-      color: #aaa;
-      line-height: 1.8;
-      font-size: 14px
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: .8fr 1.2fr;
-      gap: 24px;
-      margin-top: 35px
-    }
-
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      padding: 25px
-    }
-
-    .selected {
-      font-size: 22px;
-      font-weight: 900;
-      text-transform: uppercase;
-      margin: 12px 0
-    }
-
-    .price {
-      font-size: 32px;
-      font-weight: 1000;
-      margin: 14px 0
-    }
-
-    .note {
-      font-size: 12px;
-      color: #aaa
-    }
-
-    .embed {
-      min-height: 260px;
-      background: #fff;
-      color: #111;
-      padding: 20px;
-      border-radius: 2px
-    }
-
-    .embed h2 {
-      margin-top: 0;
-      font-size: 21px
-    }
-
-    .embed p {
-      color: #444
-    }
-
-    .status {
-      background: #eee;
-      color: #111;
-      padding: 12px;
-      font-size: 12px;
-      line-height: 1.6
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 13px 18px;
-      background: #fff;
-      color: #080808;
-      font-size: 10px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      font-weight: 900;
-      border: 1px solid #fff
-    }
-
-    footer {
-      border-top: 1px solid #333;
-      padding: 25px 6%;
-      font-size: 10px;
-      color: #888
-    }
-
-    @media(max-width:720px) {
-      header {
-        height: auto;
-        min-height: 80px;
-        padding: 8px 5%
-      }
-
-      .logo {
-        width: 190px;
-        height: 64px
-      }
-
-      .layout {
-        grid-template-columns: 1fr
-      }
-
-      main {
-        padding-top: 45px
-      }
+    *{box-sizing:border-box}
+    body{margin:0;background:#080808;color:#f7f7f5;font-family:Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    header{height:95px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #333}
+    .logo{width:285px;height:88px;object-fit:contain;object-position:left center}
+    nav a,.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;color:#aaa}
+    main{max-width:1050px;margin:auto;padding:55px 6% 85px}
+    h1{font-size:clamp(38px,7vw,68px);line-height:.98;letter-spacing:-3px;text-transform:uppercase;margin:14px 0}
+    h2{font-size:24px;text-transform:uppercase;margin:12px 0}
+    p{color:#aaa;line-height:1.7;font-size:14px}
+    .layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;margin-top:32px}
+    .panel{background:#151515;border:1px solid #383838;padding:26px}
+    .selected{font-size:22px;font-weight:900;text-transform:uppercase;margin:14px 0}
+    .price{font-size:30px;font-weight:900;margin:12px 0}
+    .field{margin:0 0 15px}
+    label{display:block;font-size:11px;color:#ddd;margin-bottom:7px}
+    input,select,textarea{width:100%;padding:13px;background:#080808;border:1px solid #444;color:#fff;font:14px Arial}
+    textarea{min-height:90px;resize:vertical}
+    input:focus,select:focus,textarea:focus{outline:1px solid #fff;border-color:#fff}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+    .full{grid-column:1/-1}
+    .btn{display:inline-block;padding:14px 19px;background:#fff;color:#080808;border:0;font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:900;cursor:pointer}
+    .btn:disabled{opacity:.55;cursor:wait}
+    .status{display:none;margin-top:18px;padding:14px;background:#222;border:1px solid #555;color:#fff;font-size:13px;line-height:1.6}
+    .status.success{border-color:#66866b}
+    .status.error{border-color:#a55}
+    .small{font-size:11px;color:#888}
+    .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+    footer{border-top:1px solid #333;padding:24px 6%;font-size:10px;color:#888}
+    @media(max-width:720px){
+      header{height:80px;padding:8px 5%}.logo{width:190px;height:64px}
+      .layout,.grid{grid-template-columns:1fr}.full{grid-column:auto}
+      main{padding-top:40px}.panel{padding:20px}
     }
   </style>
 </head>
-
 <body>
-  <header><a href="index.html" aria-label="2717 home"><img class="logo" src="assets/logo_FINAL.png"
-        alt="2717 Gym and Barber official logo"></a>
+  <header>
+    <a href="index.html" aria-label="2717 home">
+      <img class="logo" src="assets/logo_FINAL.png" alt="2717 Gym and Barber">
+    </a>
     <nav><a href="gym.html">Back to the Gym</a></nav>
   </header>
+
   <main>
     <div class="eyebrow">Your next step starts here</div>
     <h1>Join the 2717 community.</h1>
-    <p>Complete your membership registration below. Your selected membership is shown here so you can check it before
-      continuing.</p>
+    <p>Complete your details below. Your information will be securely saved for the 2717 team. We'll email you the next step for setting up your membership through InfluxApp.</p>
+
     <div class="layout">
       <section class="panel">
         <div class="eyebrow">Your selected membership</div>
         <div class="selected" id="planName">Choose a membership</div>
         <div class="price" id="planPrice"></div>
-        <p class="note">If you selected the wrong option, return to the membership page and choose another plan.</p><a
-          class="btn" href="gym.html#membership">Change membership</a>
+        <p class="small">If you selected the wrong option, return to the membership page and choose another plan.</p>
+        <a class="btn" href="gym.html#membership">Change membership</a>
       </section>
+
       <section class="panel">
-        <div class="eyebrow">Secure registration</div>
-        <h2>Membership signup</h2>
-        <p>Registration is securely provided by Influx. The signup form will appear here once the correct Signup form
-          slug from your 2717 InfluxClub account has been added.</p>
-        <div class="embed" id="influxSignup">
-          <div class="status" id="setupMessage">The Influx membership signup is not connected yet. In InfluxClub, open
-            Comms → Forms → Signup, copy the form’s exact Slug, then add it to <code>influx-config.js</code>. The test
-            concession name <code>test_concession</code> is not necessarily the form slug.</div>
-          <div id="influxConcessions"></div>
-        </div>
-        <p class="note">For help with registration, contact the 2717 team.</p>
+        <div class="eyebrow">2717 Membership</div>
+        <h2>Registration details</h2>
+        <form id="registrationForm">
+          <div class="grid">
+            <div class="field">
+              <label for="firstName">First name *</label>
+              <input id="firstName" name="firstName" autocomplete="given-name" maxlength="80" required>
+            </div>
+            <div class="field">
+              <label for="lastName">Last name *</label>
+              <input id="lastName" name="lastName" autocomplete="family-name" maxlength="80" required>
+            </div>
+            <div class="field">
+              <label for="dateOfBirth">Date of birth *</label>
+              <input id="dateOfBirth" name="dateOfBirth" type="date" autocomplete="bday" required>
+            </div>
+            <div class="field">
+              <label for="mobile">NZ mobile number *</label>
+              <input id="mobile" name="mobile" type="tel" autocomplete="tel" placeholder="021 123 4567" pattern="(?:\+64|0)2[0-9][0-9\s-]{6,12}" required>
+            </div>
+            <div class="field full">
+              <label for="email">Email address *</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            </div>
+            <div class="field full">
+              <label for="address">Street address *</label>
+              <input id="address" name="address" autocomplete="address-line1" maxlength="180" required>
+            </div>
+            <div class="field">
+              <label for="suburb">Suburb *</label>
+              <input id="suburb" name="suburb" autocomplete="address-level3" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label for="city">City / town *</label>
+              <input id="city" name="city" autocomplete="address-level2" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label for="postcode">NZ postcode *</label>
+              <input id="postcode" name="postcode" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{4}" maxlength="4" required>
+            </div>
+            <div class="field">
+              <label for="country">Country</label>
+              <input id="country" name="country" value="New Zealand" readonly>
+            </div>
+            <div class="field full">
+              <label for="membership">Membership interest *</label>
+              <select id="membership" name="membership" required>
+                <option value="">Choose a membership</option>
+                <option>Founders Membership — $45/week</option>
+                <option>Second Founders — $50/week</option>
+                <option>Unlimited Classes — $55/week</option>
+                <option>3 Classes per Week — $45/week</option>
+                <option>2 Classes per Week — $35/week</option>
+                <option>Couples Combo — $90/week</option>
+                <option>Drop-in Class — $25</option>
+                <option>Not sure yet — please contact me</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="hp" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <p class="small">By submitting, you confirm that the information provided is accurate and agree that 2717 may use it to contact you about your membership registration.</p>
+          <button class="btn" id="submitButton" type="submit">Submit registration</button>
+          <div class="status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
       </section>
     </div>
   </main>
+
   <footer>© 2026 2717 · Faith · Strength · Purpose</footer>
-  <script src="influx-config.js"></script>
-  <script src="https://cdn.influxhq.com/static/embedinflux.js"></script>
+
   <script>
-    (function () {
-      const params = new URLSearchParams(location.search), plan = params.get('plan') || '';
-      document.getElementById('planName').textContent = plan || 'Select your membership';
-      const match = plan.match(/\$\s?\d+(?:\.\d{2})?/);
-      document.getElementById('planPrice').textContent = match ? match[0] + (plan.toLowerCase().includes('/week') ? ' / week' : '') : '';
-      const slug = (window.INFLUX_2717_SIGNUP_SLUG || '').trim();
-      const message = document.getElementById('setupMessage');
-      if (!slug) { return; }
-      if (!window.Influx || typeof window.Influx.concessions !== 'function') {
-        message.textContent = 'The Influx embed library did not load. Please refresh the page or check your internet connection.';
-        return;
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const plan = params.get("plan") || "";
+      const planName = document.getElementById("planName");
+      const planPrice = document.getElementById("planPrice");
+      const membership = document.getElementById("membership");
+
+      if (plan) {
+        planName.textContent = plan;
+        const match = plan.match(/\$\s?\d+(?:\.\d{2})?/);
+        planPrice.textContent = match
+          ? match[0] + (plan.toLowerCase().includes("/week") ? " / week" : "")
+          : "";
+
+        const option = [...membership.options].find(o =>
+          o.text.trim().toLowerCase() === plan.trim().toLowerCase()
+        );
+
+        if (option) membership.value = option.value;
       }
-      try {
-        message.style.display = 'none';
-        window.Influx.concessions({ slug: slug });
-      } catch (error) {
-        message.style.display = 'block';
-        message.textContent = 'Influx could not load this signup form. Please check that the slug in influx-config.js exactly matches the Signup form slug in InfluxClub.';
-        console.error('Influx signup embed error:', error);
-      }
+
+      const form = document.getElementById("registrationForm");
+      const button = document.getElementById("submitButton");
+      const status = document.getElementById("formStatus");
+
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+
+        button.disabled = true;
+        button.textContent = "Submitting...";
+        status.style.display = "none";
+        status.className = "status";
+
+        const data = Object.fromEntries(new FormData(form).entries());
+
+        try {
+          const response = await fetch("/api/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+          });
+
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok || !result.ok) {
+            throw new Error(result.error || "We could not submit your registration. Please try again.");
+          }
+
+          status.textContent = result.message ||
+            "Your details have been saved. The 2717 team will be in touch.";
+          status.classList.add("success");
+          status.style.display = "block";
+          form.reset();
+          document.getElementById("country").value = "New Zealand";
+        } catch (error) {
+          status.textContent = error.message || "Something went wrong. Please try again.";
+          status.classList.add("error");
+          status.style.display = "block";
+        } finally {
+          button.disabled = false;
+          button.textContent = "Submit registration";
+        }
+      });
     })();
   </script>
 </body>
-
 </html>
