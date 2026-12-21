@@ -301,16 +301,24 @@ async function registerMember(request, env) {
     registrationId
   ).run();
 
-  return json({
-    ok: true,
-    saved: true,
-    memberEmailSent: memberResult.ok,
-    adminEmailSent: adminResult.ok,
-    message: memberResult.ok
-      ? "Your details have been saved. Please check your email for the InfluxApp signup link."
-      : "Your details have been saved, but the confirmation email could not be sent yet. The 2717 team can follow up."
-  });
-}
+  
+return json({
+  ok: true,
+  saved: true,
+  memberEmailSent: memberResult.ok,
+  adminEmailSent: adminResult.ok,
+
+  // Temporary diagnostics
+  emailDiagnostics: {
+    member: memberResult.error || null,
+    admin: adminResult.error || null
+  },
+
+  message: memberResult.ok
+    ? "Your details have been saved. Please check your email for the InfluxApp signup link."
+    : "Your details have been saved, but the confirmation email could not be sent yet. The 2717 team can follow up."
+});
+
 
 export async function onRequest({ request, env }) {
   const url = new URL(request.url);
