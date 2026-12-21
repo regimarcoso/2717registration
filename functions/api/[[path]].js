@@ -97,7 +97,6 @@ async function sendEmail(env, { to, subject, html, replyTo }) {
       hasApiKey: !!env.RESEND_API_KEY,
       hasFromEmail: !!env.FROM_EMAIL
     });
-
     return {
       ok: false,
       error: "Email settings are incomplete."
@@ -133,7 +132,6 @@ async function sendEmail(env, { to, subject, html, replyTo }) {
         status: response.status,
         result
       });
-
       return {
         ok: false,
         error: result.message || "Email provider rejected the message."
@@ -151,43 +149,12 @@ async function sendEmail(env, { to, subject, html, replyTo }) {
 
   } catch (error) {
     console.error("2717 email request failed:", error.message);
-
     return {
       ok: false,
       error: "Email service unavailable."
     };
   }
 }
-
-
-  try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${env.RESEND_API_KEY}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        from: env.FROM_EMAIL,
-        to: [to],
-        subject,
-        html,
-        ...(replyTo ? { reply_to: replyTo } : {})
-      })
-    });
-
-    const result = await response.json().catch(() => ({}));
-
-    if (!response.ok) {
-      console.error("Resend error:", response.status, result);
-      return { ok: false, error: "Email provider rejected the message." };
-    }
-
-    return { ok: true, id: result.id || null };
-  } catch (error) {
-    console.error("Email request failed:", error);
-    return { ok: false, error: "Email service unavailable." };
-  }
 
 
 async function registerMember(request, env) {
