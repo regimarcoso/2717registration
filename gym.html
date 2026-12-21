@@ -118,13 +118,14 @@
       padding: 80px 7%;
       background: linear-gradient(90deg, #000e, #0009, #0003), url('assets/classes/header.jpeg') center/cover;
       filter: grayscale(1)
+      
+      
+      
     }
-
-    .hero:hover {
+.hero:hover {
       filter: grayscale(0);
-      /* transform: scale(1.035)*/
-    }
-
+     /* transform: scale(1.035)*/
+}
     .hero h1 {
       font-size: clamp(70px, 12vw, 135px);
       line-height: .78;
@@ -213,12 +214,10 @@
       background: url('assets/classes/more.jpeg') center/cover;
       filter: grayscale(1)
     }
-
     .photo:hover {
       filter: grayscale(0);
-      transform: scale(1.035)
+     transform: scale(1.035)
     }
-
     .mission {
       border-left: 2px solid white;
       padding-left: 22px;
@@ -266,7 +265,6 @@
       justify-content: center;
       margin-top: 35px
     }
-
     .foundersprofile {
       display: grid;
       gap: 16px;
@@ -277,8 +275,8 @@
     .founder {
       border: 1px solid #777;
       padding: 28px;
-      display: flex;
-      flex-direction: column;
+       display: flex;
+    flex-direction: column;
       background: #111
     }
 
@@ -637,7 +635,7 @@
     nav a {
       font-size: 9px
     }
-
+    
 
     .official-brand {
       display: flex;
@@ -929,386 +927,76 @@
         height: 210px
       }
     }
-
+  
 
     /* 2717 Instagram community gallery */
-    #instagram-community {
-      background: #080808;
-      border-top: 1px solid #242424;
-    }
-
-    .ig-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 24px;
-      margin-bottom: 30px;
-    }
-
-    .ig-heading h2 {
-      margin-bottom: 10px;
-    }
-
-    .ig-profile {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin: 22px 0 28px;
-    }
-
-    .ig-avatar {
-      width: 48px;
-      height: 48px;
-      border: 1px solid #777;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      letter-spacing: -2px;
-    }
-
-    .ig-profile-copy strong {
-      display: block;
-      color: #fff;
-      letter-spacing: 1px;
-    }
-
-    .ig-profile-copy span {
-      color: #888;
-      font-size: 12px;
-    }
-
-    .ig-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      align-items: start;
-    }
-
-    .ig-card {
-      min-width: 0;
-      background: #101010;
-      border: 1px solid #292929;
-      padding: 10px;
-      transition: transform .25s, border-color .25s;
-    }
-
-    .ig-card:hover {
-      transform: translateY(-5px);
-      border-color: #777;
-    }
-
-    .ig-card blockquote.instagram-media {
-      margin: 0 auto !important;
-      min-width: 0 !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      background: #080808 !important;
-      border: 0 !important;
-      box-shadow: none !important;
-    }
-
-    .ig-card iframe {
-      max-width: 100% !important;
-    }
-
-    .ig-fallback {
-      min-height: 260px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      color: #aaa;
-      background: linear-gradient(145deg, #171717, #080808);
-    }
-
-    .ig-fallback b {
-      color: #fff;
-      font-size: 22px;
-      letter-spacing: 2px;
-    }
-
-    .ig-fallback span {
-      margin-top: 10px;
-      font-size: 12px;
-      line-height: 1.6;
-    }
-
-    .ig-cta {
-      margin-top: 30px;
-      display: flex;
-      justify-content: center;
-    }
-
-    @media(max-width:900px) {
-      .ig-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media(max-width:600px) {
-      .ig-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .ig-heading {
-        display: block;
-      }
-
-      .ig-card {
-        max-width: 430px;
-        width: 100%;
-        margin: 0 auto;
-      }
-    }
+    #instagram-community { background:#080808; border-top:1px solid #242424; }
+    .ig-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:30px; }
+    .ig-heading h2 { margin-bottom:10px; }
+    .ig-profile { display:flex; align-items:center; gap:14px; margin:22px 0 28px; }
+    .ig-avatar { width:48px; height:48px; border:1px solid #777; border-radius:50%; display:grid; place-items:center; font-weight:900; letter-spacing:-2px; }
+    .ig-profile-copy strong { display:block; color:#fff; letter-spacing:1px; }
+    .ig-profile-copy span { color:#888; font-size:12px; }
+    .ig-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:start; }
+    .ig-card { min-width:0; background:#101010; border:1px solid #292929; padding:10px; transition:transform .25s,border-color .25s; }
+    .ig-card:hover { transform:translateY(-5px); border-color:#777; }
+    .ig-card blockquote.instagram-media { margin:0 auto !important; min-width:0 !important; width:100% !important; max-width:100% !important; background:#080808 !important; border:0 !important; box-shadow:none !important; }
+    .ig-card iframe { max-width:100% !important; }
+    .ig-fallback { min-height:260px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; color:#aaa; background:linear-gradient(145deg,#171717,#080808); }
+    .ig-fallback b { color:#fff; font-size:22px; letter-spacing:2px; }
+    .ig-fallback span { margin-top:10px; font-size:12px; line-height:1.6; }
+    .ig-cta { margin-top:30px; display:flex; justify-content:center; }
+    @media(max-width:900px) { .ig-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:600px) { .ig-grid { grid-template-columns:1fr; } .ig-heading { display:block; } .ig-card { max-width:430px; width:100%; margin:0 auto; } }
 
     /* The Community — cinematic auto-rotating photo carousel */
-    #community {
-      background: #090909;
-      overflow: hidden;
-    }
-
-    .community-intro {
-      max-width: 760px;
-      margin: 0 auto 34px;
-      text-align: center;
-    }
-
-    .community-carousel {
-      position: relative;
-      max-width: 1180px;
-      margin: 0 auto;
-      border: 1px solid #414141;
-      background: #111;
-      overflow: hidden;
-    }
-
-    .community-track {
-      position: relative;
-      min-height: clamp(300px, 52vw, 620px);
-    }
-
-    .community-slide {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity .9s ease, visibility .9s ease;
-    }
-
-    .community-slide.is-active {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .community-slide img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      min-height: clamp(300px, 52vw, 620px);
-      object-fit: cover;
-      filter: grayscale(1) contrast(1.08);
-    }
-
-    .community-slide:after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(0, 0, 0, .68), rgba(0, 0, 0, .08) 75%), linear-gradient(0deg, rgba(0, 0, 0, .55), transparent 48%);
-      pointer-events: none;
-    }
-
-    .community-caption {
-      position: absolute;
-      z-index: 1;
-      left: clamp(20px, 5vw, 58px);
-      bottom: clamp(24px, 5vw, 56px);
-      max-width: 520px;
-    }
-
-    .community-caption span {
-      display: block;
-      color: #ddd;
-      font-size: 10px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      font-weight: 800;
-    }
-
-    .community-caption h3 {
-      margin: 10px 0 0;
-      font-size: clamp(30px, 5vw, 58px);
-      line-height: .95;
-      letter-spacing: -2px;
-      text-transform: uppercase;
-    }
-
-    .community-controls {
-      position: absolute;
-      z-index: 3;
-      right: 22px;
-      bottom: 24px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .community-arrow {
-      width: 42px;
-      height: 42px;
-      border: 1px solid #aaa;
-      background: #080808b8;
-      color: #fff;
-      cursor: pointer;
-      font-size: 22px;
-      display: grid;
-      place-items: center;
-      transition: background .2s, color .2s;
-    }
-
-    .community-arrow:hover {
-      background: #fff;
-      color: #080808;
-    }
-
-    .community-dots {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin: 20px auto 0;
-    }
-
-    .community-dot {
-      width: 24px;
-      height: 3px;
-      border: 0;
-      padding: 0;
-      background: #555;
-      cursor: pointer;
-      transition: background .25s, width .25s;
-    }
-
-    .community-dot[aria-current="true"] {
-      width: 42px;
-      background: #fff;
-    }
-
-    .community-note {
-      text-align: center;
-      color: #888;
-      font-size: 9px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-top: 14px;
-    }
-
+    #community { background:#090909; overflow:hidden; }
+    .community-intro { max-width:760px; margin:0 auto 34px; text-align:center; }
+    .community-carousel { position:relative; max-width:1180px; margin:0 auto; border:1px solid #414141; background:#111; overflow:hidden; }
+    .community-track { position:relative; min-height:clamp(300px,52vw,620px); }
+    .community-slide { position:absolute; inset:0; opacity:0; visibility:hidden; transition:opacity .9s ease, visibility .9s ease; }
+    .community-slide.is-active { opacity:1; visibility:visible; }
+    .community-slide img { display:block; width:100%; height:100%; min-height:clamp(300px,52vw,620px); object-fit:cover; filter:grayscale(1) contrast(1.08); }
+    .community-slide:after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.08) 75%),linear-gradient(0deg,rgba(0,0,0,.55),transparent 48%); pointer-events:none; }
+    .community-caption { position:absolute; z-index:1; left:clamp(20px,5vw,58px); bottom:clamp(24px,5vw,56px); max-width:520px; }
+    .community-caption span { display:block; color:#ddd; font-size:10px; letter-spacing:3px; text-transform:uppercase; font-weight:800; }
+    .community-caption h3 { margin:10px 0 0; font-size:clamp(30px,5vw,58px); line-height:.95; letter-spacing:-2px; text-transform:uppercase; }
+    .community-controls { position:absolute; z-index:3; right:22px; bottom:24px; display:flex; align-items:center; gap:10px; }
+    .community-arrow { width:42px; height:42px; border:1px solid #aaa; background:#080808b8; color:#fff; cursor:pointer; font-size:22px; display:grid; place-items:center; transition:background .2s,color .2s; }
+    .community-arrow:hover { background:#fff; color:#080808; }
+    .community-dots { display:flex; justify-content:center; gap:8px; margin:20px auto 0; }
+    .community-dot { width:24px; height:3px; border:0; padding:0; background:#555; cursor:pointer; transition:background .25s,width .25s; }
+    .community-dot[aria-current="true"] { width:42px; background:#fff; }
+    .community-note { text-align:center; color:#888; font-size:9px; letter-spacing:2px; text-transform:uppercase; margin-top:14px; }
     @media(max-width:600px) {
-
-      .community-track,
-      .community-slide img {
-        min-height: 420px;
-      }
-
-      .community-caption {
-        bottom: 82px;
-        right: 20px;
-      }
-
-      .community-controls {
-        right: 16px;
-        bottom: 18px;
-      }
-
-      .community-arrow {
-        width: 38px;
-        height: 38px;
-      }
+      .community-track,.community-slide img { min-height:420px; }
+      .community-caption { bottom:82px; right:20px; }
+      .community-controls { right:16px; bottom:18px; }
+      .community-arrow { width:38px; height:38px; }
     }
-
     @media(prefers-reduced-motion:reduce) {
-
-      .community-slide,
-      .community-dot,
-      .community-arrow {
-        transition: none;
-      }
+      .community-slide,.community-dot,.community-arrow { transition:none; }
     }
 
     /* Membership registration form */
-    .member-registration {
-      width: 100%;
-      max-width: 760px;
-      padding: 28px;
-      background: #111;
-      border: 1px solid #444;
-    }
-
-    .registration-intro {
-      color: #aaa;
-      font-size: 12px;
-      line-height: 1.7;
-      margin: 0 0 22px;
-    }
-
-    .registration-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px 16px;
-    }
-
-    .registration-grid .full {
-      grid-column: 1 / -1;
-    }
-
-    .registration-grid .field {
-      min-width: 0;
-    }
-
-    .registration-grid input,
-    .registration-grid select,
-    .registration-grid textarea {
-      width: 100%;
-    }
-
-    .registration-note {
-      color: #aaa;
-      font-size: 11px;
-      line-height: 1.7;
-      margin: 20px 0;
-    }
-
-    .registration-footnote {
-      color: #777;
-      font-size: 10px;
-      line-height: 1.7;
-      margin: 16px 0 0;
-    }
-
-    @media(max-width:600px) {
-      .member-registration {
-        padding: 20px;
-      }
-
-      .registration-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .registration-grid .full {
-        grid-column: auto;
-      }
-    }
+    .member-registration { width:100%; max-width:760px; padding:28px; background:#111; border:1px solid #444; }
+    .registration-intro { color:#aaa; font-size:12px; line-height:1.7; margin:0 0 22px; }
+    .registration-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px 16px; }
+    .registration-grid .full { grid-column:1 / -1; }
+    .registration-grid .field { min-width:0; }
+    .registration-grid input, .registration-grid select, .registration-grid textarea { width:100%; }
+    .registration-note { color:#aaa; font-size:11px; line-height:1.7; margin:20px 0; }
+    .registration-footnote { color:#777; font-size:10px; line-height:1.7; margin:16px 0 0; }
+    @media(max-width:600px) { .member-registration { padding:20px; } .registration-grid { grid-template-columns:1fr; } .registration-grid .full { grid-column:auto; } }
   </style>
 </head>
 
 <body>
   <header><a class="brand official-brand" href="index.html" aria-label="2717 home"><img class="official-logo"
         src="assets/logo_FINAL.png" alt="2717 Gym + Barber official logo"></a>
-    <nav><a href="#about">Our Heart</a><a href="#who-we-are">Who We Are</a><a href="#community">The Community</a><a
-        href="#membership">Membership</a><a href="#classes">Classes</a><a href="#trial">Start Your Trial</a><a
-        href="#contact">Contact</a><a href="barbershop.html">Barbershop</a><a class="btn joinlink" href="#join">Join
-        2717</a></nav>
+    <nav><a href="#about">Our Heart</a><a href="#who-we-are">Who We Are</a><a href="#community">The Community</a><a href="#membership">Membership</a><a
+        href="#classes">Classes</a><a href="#trial">Start Your Trial</a><a href="#contact">Contact</a><a
+        href="barbershop.html">Barbershop</a><a class="btn joinlink" href="#join">Join 2717</a></nav>
   </header>
   <main>
     <section class="hero" id="home">
@@ -1373,14 +1061,13 @@
           <span class="limited">Featured profile</span>
           <h3>Tuga Mativa</h3>
           <p class="lead">Tuga Mativa is a dedicated athlete with a passion for strength, discipline and community.
-            He believes in pushing beyond limits, building mental and physical resilience, and inspiring others
-            to become stronger in every aspect of life. For Tuga, training is more than fitness — it’s about growth,
-            purpose
-            and staying committed to the journey.</p>
-          <article class="card class-card"><img class="class-photo" src="assets/classes/tuga_profile.jpg">
+             He believes in pushing beyond limits, building mental and physical resilience, and inspiring others 
+             to become stronger in every aspect of life. For Tuga, training is more than fitness — it’s about growth, purpose
+              and staying committed to the journey.</p>
+            <article class="card class-card"><img class="class-photo" src="assets/classes/tuga_profile.jpg">
           </article>
         </article>
-        <!--<article class="founder">
+       <!--<article class="founder">
         <span class="limited">Featured profile</span>
           <h3>Ardie Savea</h3>
           <p class="lead">A leader on and off the rugby field, Ardie Savea is recognised for his passion, commitment
@@ -1395,54 +1082,37 @@
     <section class="section" id="community" aria-label="The 2717 Community">
       <div class="community-intro">
         <h2>THE <em>COMMUNITY.</em></h2>
-        <p class="lead">More than a place to train. A community built on strength, discipline and faith. A place where
-          people come together, push beyond their limits, encourage one another and grow stronger — inside and outside
-          the gym. At 2717, every rep brings us closer, because iron sharpens iron.</p>
+        <p class="lead">More than a place to train. A community built on strength, discipline and faith. A place where people come together, push beyond their limits, encourage one another and grow stronger — inside and outside the gym. At 2717, every rep brings us closer, because iron sharpens iron.</p>
       </div>
-      <div class="community-carousel" id="communityCarousel" aria-roledescription="carousel"
-        aria-label="Photos from the 2717 community">
+      <div class="community-carousel" id="communityCarousel" aria-roledescription="carousel" aria-label="Photos from the 2717 community">
         <div class="community-track" aria-live="off">
           <article class="community-slide is-active" aria-hidden="false">
-            <img src="assets/classes/strongertogether.jpg" alt="2717 members taking part in functional HIIT training"
-              loading="lazy">
-            <div class="community-caption"><span>Training · Energy · Teamwork</span>
-              <h3>Stronger<br>together.</h3>
-            </div>
+            <img src="assets/classes/strongertogether.jpg" alt="2717 members taking part in functional HIIT training" loading="lazy">
+            <div class="community-caption"><span>Training · Energy · Teamwork</span><h3>Stronger<br>together.</h3></div>
           </article>
           <article class="community-slide" aria-hidden="true">
             <img src="assets/classes/built.jpg" alt="Strength training at 2717 Gym" loading="lazy">
-            <div class="community-caption"><span>Discipline · Strength · Purpose</span>
-              <h3>Built through<br>the work.</h3>
-            </div>
+            <div class="community-caption"><span>Discipline · Strength · Purpose</span><h3>Built through<br>the work.</h3></div>
           </article>
           <article class="community-slide" aria-hidden="true">
             <img src="assets/classes/keepshowingup.jpg" alt="Conditioning session at 2717 Gym" loading="lazy">
-            <div class="community-caption"><span>Commitment · Resilience</span>
-              <h3>Keep<br>showing up.</h3>
-            </div>
+            <div class="community-caption"><span>Commitment · Resilience</span><h3>Keep<br>showing up.</h3></div>
           </article>
           <article class="community-slide" aria-hidden="true">
             <img src="assets/classes/personal-training.jpg" alt="Personal training at 2717 Gym" loading="lazy">
-            <div class="community-caption"><span>Coaching · Growth</span>
-              <h3>Every rep<br>has purpose.</h3>
-            </div>
+            <div class="community-caption"><span>Coaching · Growth</span><h3>Every rep<br>has purpose.</h3></div>
           </article>
           <article class="community-slide" aria-hidden="true">
             <img src="assets/classes/nooneleftbehind.jpg" alt="2717 community supporting each other" loading="lazy">
-            <div class="community-caption"><span> Support. Encouragement. Belonging.</span>
-              <h3>No one<br>left behind.</h3>
-            </div>
+            <div class="community-caption"><span>	Support. Encouragement. Belonging.</span><h3>No one<br>left behind.</h3></div>
           </article>
           <article class="community-slide" aria-hidden="true">
             <img src="assets/classes/dads.jpg" alt="Fathers training at 2717 Gym" loading="lazy">
-            <div class="community-caption"><span>Faith. Fellowship. Brotherhood.</span>
-              <h3>One<br>Community.</h3>
-            </div>
+            <div class="community-caption"><span>Faith. Fellowship. Brotherhood.</span><h3>One<br>Community.</h3></div>
           </article>
         </div>
         <div class="community-controls">
-          <button class="community-arrow" type="button" data-community-prev
-            aria-label="Previous community photo">‹</button>
+          <button class="community-arrow" type="button" data-community-prev aria-label="Previous community photo">‹</button>
           <button class="community-arrow" type="button" data-community-next aria-label="Next community photo">›</button>
         </div>
       </div>
@@ -1531,7 +1201,7 @@
             </ul><a class="btn" href="register.html?plan=2%20Classes%20per%20Week%20%E2%80%94%20%2435%2Fweek">Choose 2
               classes</a>
           </article>
-          <article class="card plan featured">
+           <article class="card plan featured">
             <div class="tier">Just dropping in?</div>
             <h3>Casual class drop-in</h3>
             <div class="price">$25 <small>/ class</small></div>
@@ -1540,10 +1210,9 @@
               <li>✓ Pay per class</li>
               <li>✓ Choose from available classes</li>
               <li>✓ No long-term commitment</li>
-            </ul><a class="btn dark" href="register.html?plan=Casual%20class%20drop-in%20%E2%80%94%20%2425%2Fclass">Book
-              a drop-in</a>
+            </ul><a class="btn dark" href="register.html?plan=Casual%20class%20drop-in%20%E2%80%94%20%2425%2Fclass">Book a drop-in</a>
           </article>
-          <!-- </div>
+       <!-- </div>
         <div class="card dropin">
           <div>
             <div class="tier">Just dropping in?</div>
@@ -1552,10 +1221,10 @@
           </div>
           <div class="price">$25 <small>/ class</small></div><a class="btn ghost" href="#classes">Book a drop-in</a>
         </div> -->
-        </div>
-        <p class="lead" style="font-size:11px;margin-top:20px">Prices shown in NZD and billed weekly unless stated.
-          Founders places are limited. Confirm final membership terms, payment arrangements, capacity and cancellation
-          policy before launch.</p>
+      </div>
+      <p class="lead" style="font-size:11px;margin-top:20px">Prices shown in NZD and billed weekly unless stated.
+        Founders places are limited. Confirm final membership terms, payment arrangements, capacity and cancellation
+        policy before launch.</p>
     </section>
     <section class="section alt" id="classes">
       <div class="center">
@@ -1663,56 +1332,37 @@
           <p>Whether you're beginning your fitness journey, returning to training or looking for a community that shares
             your values, we'd love to connect.</p><a class="btn dark" href="#joinForm">Start your membership enquiry</a>
         </div>
-        <form id="joinForm" class="member-registration">
+        <form id="joinForm" class="member-registration" method="post" action="/api/register">
           <h3>Membership registration details</h3>
-          <p class="registration-intro">Complete your details below. This form is prepared for connection to the 2717
-            registration and InfluxApp workflow.</p>
+          <p class="registration-intro">Complete your details below to submit your membership registration to the 2717 team.</p>
           <div class="registration-grid">
-            <div class="field"><label for="joinLastName">Last name *</label><input id="joinLastName" name="lastName"
-                autocomplete="family-name" required maxlength="80" placeholder="Last name"></div>
-            <div class="field"><label for="joinFirstName">First name *</label><input id="joinFirstName" name="firstName"
-                autocomplete="given-name" required maxlength="80" placeholder="First name"></div>
-            <div class="field"><label for="joinDob">Date of birth *</label><input id="joinDob" name="dateOfBirth"
-                type="date" autocomplete="bday" required></div>
-            <div class="field"><label for="joinPhone">NZ mobile number *</label><input id="joinPhone" name="mobile"
-                type="tel" autocomplete="tel" placeholder="021 123 4567" required
-                pattern="(?:\+64|0)2[0-9][0-9\s-]{6,12}" title="Enter a valid New Zealand mobile number"></div>
-            <div class="field full"><label for="joinEmail">Email address *</label><input id="joinEmail" name="email"
-                type="email" autocomplete="email" required placeholder="you@email.com"></div>
-            <div class="field full"><label for="joinAddress">Street address *</label><input id="joinAddress"
-                name="address" autocomplete="address-line1" required placeholder="Street address"></div>
-            <div class="field"><label for="joinSuburb">Suburb *</label><input id="joinSuburb" name="suburb"
-                autocomplete="address-level3" required></div>
-            <div class="field"><label for="joinCity">City / town *</label><input id="joinCity" name="city"
-                autocomplete="address-level2" required></div>
-            <div class="field"><label for="joinPostcode">Postcode *</label><input id="joinPostcode" name="postcode"
-                autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{4}" required
-                title="Enter a 4-digit New Zealand postcode"></div>
-            <div class="field"><label for="joinCountry">Country</label><input id="joinCountry" name="country"
-                value="New Zealand" autocomplete="country-name" readonly></div>
-            <div class="field full"><label for="joinPlan">Membership interest *</label><select id="joinPlan"
-                name="membership" required>
-                <option value="">Choose a membership</option>
-                <option>Founders Membership — $45/week</option>
-                <option>Second Founders — $50/week</option>
-                <option>Unlimited Classes — $55/week</option>
-                <option>3 Classes per Week — $45/week</option>
-                <option>2 Classes per Week — $35/week</option>
-                <option>Couples Combo — $90/week</option>
-                <option>Drop-in Class — $25</option>
-                <option>Not sure yet — please contact me</option>
-              </select></div>
-            <div class="field full"><label for="joinMessage">Additional information (optional)</label><textarea
-                id="joinMessage" name="message"
-                placeholder="Tell us anything else that may help with your registration..."></textarea></div>
+            <div class="field"><label for="joinLastName">Last name *</label><input id="joinLastName" name="lastName" autocomplete="family-name" required maxlength="80" placeholder="Last name"></div>
+            <div class="field"><label for="joinFirstName">First name *</label><input id="joinFirstName" name="firstName" autocomplete="given-name" required maxlength="80" placeholder="First name"></div>
+            <div class="field"><label for="joinDob">Date of birth *</label><input id="joinDob" name="dateOfBirth" type="date" autocomplete="bday" required></div>
+            <div class="field"><label for="joinPhone">NZ mobile number *</label><input id="joinPhone" name="mobile" type="tel" autocomplete="tel" placeholder="021 123 4567" required pattern="(?:\+64|0)2[0-9][0-9\s-]{6,12}" title="Enter a valid New Zealand mobile number"></div>
+            <div class="field full"><label for="joinEmail">Email address *</label><input id="joinEmail" name="email" type="email" autocomplete="email" required placeholder="you@email.com"></div>
+            <div class="field full"><label for="joinAddress">Street address *</label><input id="joinAddress" name="address" autocomplete="address-line1" required placeholder="Street address"></div>
+            <div class="field"><label for="joinSuburb">Suburb *</label><input id="joinSuburb" name="suburb" autocomplete="address-level3" required></div>
+            <div class="field"><label for="joinCity">City / town *</label><input id="joinCity" name="city" autocomplete="address-level2" required></div>
+            <div class="field"><label for="joinPostcode">Postcode *</label><input id="joinPostcode" name="postcode" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{4}" required title="Enter a 4-digit New Zealand postcode"></div>
+            <div class="field"><label for="joinCountry">Country</label><input id="joinCountry" name="country" value="New Zealand" autocomplete="country-name" readonly></div>
+            <div class="field full"><label for="joinPlan">Membership interest *</label><select id="joinPlan" name="membership" required>
+              <option value="">Choose a membership</option>
+              <option>Founders Membership — $45/week</option>
+              <option>Second Founders — $50/week</option>
+              <option>Unlimited Classes — $55/week</option>
+              <option>3 Classes per Week — $45/week</option>
+              <option>2 Classes per Week — $35/week</option>
+              <option>Couples Combo — $90/week</option>
+              <option>Drop-in Class — $25</option>
+              <option>Not sure yet — please contact me</option>
+            </select></div>
+            <div class="field full"><label for="joinMessage">Additional information (optional)</label><textarea id="joinMessage" name="message" placeholder="Tell us anything else that may help with your registration..."></textarea></div>
           </div>
-          <p class="registration-note">By submitting, you confirm that the information provided is accurate and agree
-            that 2717 may use it to contact you about your membership registration.</p>
+          <p class="registration-note">By submitting, you confirm that the information provided is accurate and agree that 2717 may use it to contact you about your membership registration.</p>
           <button class="btn dark" type="submit">Submit registration details</button>
           <div class="notice" id="joinNotice" role="status" aria-live="polite"></div>
-          <p class="registration-footnote">Preview form only: details are not currently emailed, saved or sent to
-            InfluxApp. Connect a secure form/backend and confirm the InfluxApp signup link before accepting real
-            registrations.</p>
+          <p class="registration-footnote">Your details will be securely submitted to 2717 for membership registration. Our team will contact you with the next steps to complete your InfluxApp signup.</p>
         </form>
       </div>
     </section>
@@ -1731,29 +1381,17 @@
           <strong>@_2717._</strong>
           <span>2717 Gym · Faith · Strength · Purpose</span>
         </div>
-        <a class="btn" style="margin-left:auto" href="https://www.instagram.com/_2717._/" target="_blank"
-          rel="noopener">Follow on Instagram</a>
+        <a class="btn" style="margin-left:auto" href="https://www.instagram.com/_2717._/" target="_blank" rel="noopener">Follow on Instagram</a>
       </div>
       <div class="ig-grid" aria-label="2717 Instagram posts and Reels">
-        <div class="ig-card">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Dg7B5idyjOR/"
-            data-instgrm-version="14"><a href="https://www.instagram.com/_2717._/" target="_blank" rel="noopener"
-              class="ig-fallback"><b>2717 COMMUNITY</b><span>Add a public Instagram post or Reel URL here to display its
-                live embed.</span></a></blockquote>
-        </div>
-        <div class="ig-card">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DhAJuhXy6vK/"
-            data-instgrm-version="14"><a href="https://www.instagram.com/_2717._/" target="_blank" rel="noopener"
-              class="ig-fallback"><b>TRAINING IN ACTION</b><span>Add a public Instagram Reel URL here to display its
-                live embed.</span></a></blockquote>
-        </div>
-        <!-- <div class="ig-card"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/REPLACE_POST_3/" data-instgrm-version="14"><a href="https://www.instagram.com/_2717._/" target="_blank" rel="noopener" class="ig-fallback"><b>THE WORK</b><span>Add a public Instagram post URL here to display its live embed.</span></a></blockquote></div>
+        <div class="ig-card"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Dg7B5idyjOR/" data-instgrm-version="14"><a href="https://www.instagram.com/_2717._/" target="_blank" rel="noopener" class="ig-fallback"><b>2717 COMMUNITY</b><span>Add a public Instagram post or Reel URL here to display its live embed.</span></a></blockquote></div>
+        <div class="ig-card"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DhAJuhXy6vK/" data-instgrm-version="14"><a href="https://www.instagram.com/_2717._/" target="_blank" rel="noopener" class="ig-fallback"><b>TRAINING IN ACTION</b><span>Add a public Instagram Reel URL here to display its live embed.</span></a></blockquote></div>
+       <!-- <div class="ig-card"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/REPLACE_POST_3/" data-instgrm-version="14"><a href="https://www.instagram.com/_2717._/" target="_blank" rel="noopener" class="ig-fallback"><b>THE WORK</b><span>Add a public Instagram post URL here to display its live embed.</span></a></blockquote></div>
         <div class="ig-card"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/REPLACE_REEL_4/" data-instgrm-version="14"><a href="https://www.instagram.com/_2717._/" target="_blank" rel="noopener" class="ig-fallback"><b>BUILT TOGETHER</b><span>Add a public Instagram Reel URL here to display its live embed.</span></a></blockquote></div>
         <div class="ig-card"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/REPLACE_POST_5/" data-instgrm-version="14"><a href="https://www.instagram.com/_2717._/" target="_blank" rel="noopener" class="ig-fallback"><b>COMMUNITY MOMENTS</b><span>Add a public Instagram post URL here to display its live embed.</span></a></blockquote></div>
         <div class="ig-card"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/REPLACE_REEL_6/" data-instgrm-version="14"><a href="https://www.instagram.com/_2717._/" target="_blank" rel="noopener" class="ig-fallback"><b>KEEP SHOWING UP</b><span>Add a public Instagram Reel URL here to display its live embed.</span></a></blockquote></div>-->
       </div>
-      <div class="ig-cta"><a class="btn dark" href="https://www.instagram.com/_2717._/" target="_blank"
-          rel="noopener">EXPLORE MORE ON INSTAGRAM ↗</a></div>
+      <div class="ig-cta"><a class="btn dark" href="https://www.instagram.com/_2717._/" target="_blank" rel="noopener">EXPLORE MORE ON INSTAGRAM ↗</a></div>
     </section>
 
     <section class="section" id="contact">
@@ -1766,8 +1404,7 @@
           <p class="lead"><b style="color:white">LOCATION</b><br>Gym address to be added</p>
           <p class="lead"><b style="color:white">EMAIL</b><br>Gym email to be added</p>
           <p class="lead"><b style="color:white">PHONE</b><br>Contact number to be added</p>
-          <p class="lead"><b style="color:white">INSTAGRAM</b><br><a href="https://www.instagram.com/_2717._/"
-              target="_blank" rel="noopener">@_2717._</a></p>
+          <p class="lead"><b style="color:white">INSTAGRAM</b><br><a href="https://www.instagram.com/_2717._/" target="_blank" rel="noopener">@_2717._</a></p>
         </div>
         <form id="contactForm">
           <h3>Send us a message</h3>
@@ -1802,8 +1439,7 @@
             href="#contact">Facebook</a><a href="admin.html">Admin</a></div>
       </div>
     </div>
-    <div class="copyright"><span>Created by RegiMarcoso©. ALL RIGHTS RESERVED.</span><span>FAITH · STRENGTH ·
-        PURPOSE</span></div>
+    <div class="copyright"><span>Created by RegiMarcoso©. ALL RIGHTS RESERVED.</span><span>FAITH · STRENGTH · PURPOSE</span></div>
   </footer>
 
   <script async src="https://www.instagram.com/embed.js"></script>
@@ -1822,46 +1458,85 @@
   </script>
 
   <script>
-    (() => { const daysEl = document.getElementById('days'), monthEl = document.getElementById('month'), list = document.getElementById('classlist'), chosen = document.getElementById('chosenDate'), chosenClass = document.getElementById('chosenClass'); let view = new Date(); view.setDate(1); let selected = new Date(), session = null; const pad = n => String(n).padStart(2, '0'), key = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, fmt = d => d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); const schedule = [{ day: 1, time: '6:00 AM', name: 'Strength Classes' }, { day: 2, time: '6:00 PM', name: 'Functional HIIT' }, { day: 3, time: '6:00 AM', name: 'Strength Classes' }, { day: 4, time: '6:00 PM', name: 'Functional HIIT' }, { day: 5, time: '6:00 AM', name: 'Strength Classes' }, { day: 6, time: '9:00 AM', name: 'Functional HIIT' }]; const sessions = d => schedule.filter(s => s.day === d.getDay()); function renderList() { chosen.textContent = fmt(selected); list.innerHTML = ''; let arr = sessions(selected); if (!arr.length) { list.textContent = 'No group classes listed for this day. Personal training is available by enquiry through Contact Us.'; return } arr.forEach(s => { let b = document.createElement('button'); b.type = 'button'; b.className = 'classbtn' + (session && session.date === key(selected) && session.time === s.time ? ' selected' : ''); b.innerHTML = `<strong>${s.time} · ${s.name}</strong><span>Sample timetable · Coach-led session</span>`; b.onclick = () => { session = { ...s, date: key(selected) }; chosenClass.value = `${s.name} — ${fmt(selected)} at ${s.time}`; renderList() }; list.append(b) }) } function render() { daysEl.innerHTML = ''; monthEl.textContent = view.toLocaleDateString(undefined, { month: 'long', year: 'numeric' }); let offset = (new Date(view.getFullYear(), view.getMonth(), 1).getDay() + 6) % 7, total = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate(); for (let i = 0; i < offset; i++)daysEl.append(document.createElement('div')); for (let n = 1; n <= total; n++) { let d = new Date(view.getFullYear(), view.getMonth(), n), b = document.createElement('button'); b.type = 'button'; b.className = 'day' + (key(d) === key(selected) ? ' selected' : ''); b.innerHTML = `${n}${sessions(d).length ? '<span class="dot">● CLASS</span>' : ''}`; b.onclick = () => { selected = d; session = null; chosenClass.value = ''; render(); renderList() }; daysEl.append(b) } } document.getElementById('prev').onclick = () => { view.setMonth(view.getMonth() - 1); render() }; document.getElementById('next').onclick = () => { view.setMonth(view.getMonth() + 1); render() }; render(); renderList(); document.querySelectorAll('[data-plan]').forEach(a => a.addEventListener('click', () => { document.getElementById('joinPlan').value = a.dataset.plan })); function demo(id, nid, msg) { document.getElementById(id).addEventListener('submit', e => { e.preventDefault(); if (e.currentTarget.reportValidity()) { let n = document.getElementById(nid); n.textContent = msg; n.style.display = 'block' } }) } demo('bookingForm', 'bookNotice', 'Your request is ready in this demo. No booking has been sent or saved. Connect a booking platform or form service to accept real bookings.'); document.getElementById('trialRequestForm').addEventListener('submit', e => { e.preventDefault(); if (e.currentTarget.reportValidity()) { const n = document.getElementById('trialNotice'); n.textContent = 'Thanks for your interest in trying 2717. This preview has not sent your details yet, so please contact the 2717 team to confirm your trial visit. After you complete your trial, let us know if you would like to join and we will send you an invitation to register through InfluxApp.'; n.style.display = 'block'; } }); })();
-    document.getElementById('joinForm').addEventListener('submit', async e => {
-  e.preventDefault();
+    (() => {
+      const joinForm = document.getElementById('joinForm');
+      if (joinForm) {
+        joinForm.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const notice = document.getElementById('joinNotice');
+          const submitButton = joinForm.querySelector('button[type="submit"]');
+          if (!joinForm.reportValidity()) return;
+          const originalButtonText = submitButton ? submitButton.textContent : '';
+          if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = 'Submitting...';
+          }
+          if (notice) {
+            notice.textContent = 'Submitting your registration...';
+            notice.style.display = 'block';
+            notice.classList.remove('error');
+          }
+          try {
+            const formData = new FormData(joinForm);
+            const payload = Object.fromEntries(formData.entries());
+            const response = await fetch('/api/register', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok || result.success === false) {
+              throw new Error(result.error || result.message || 'We could not submit your registration. Please try again.');
+            }
+            if (notice) {
+              notice.textContent = result.message || 'Thank you. Your registration has been received by 2717. Please check your email for the next steps to complete your InfluxApp signup.';
+              notice.style.display = 'block';
+            }
+            joinForm.reset();
+            const country = document.getElementById('joinCountry');
+            if (country) country.value = 'New Zealand';
+          } catch (error) {
+            if (notice) {
+              notice.textContent = error.message || 'Something went wrong. Please try again or contact 2717 directly.';
+              notice.style.display = 'block';
+              notice.classList.add('error');
+            }
+          } finally {
+            if (submitButton) {
+              submitButton.disabled = false;
+              submitButton.textContent = originalButtonText;
+            }
+          }
+        });
+      }
 
-  const form = e.currentTarget;
-  if (!form.reportValidity()) return;
+      // Trial and general contact forms remain enquiry-only until their own API routes are connected.
+      const trialForm = document.getElementById('trialRequestForm');
+      if (trialForm) {
+        trialForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          if (!trialForm.reportValidity()) return;
+          const notice = document.getElementById('trialNotice');
+          if (notice) {
+            notice.textContent = 'Thanks for your interest in trying 2717. Please contact the 2717 team to confirm your trial visit. After your trial, let us know if you would like to join and we will send you an invitation to register through InfluxApp.';
+            notice.style.display = 'block';
+          }
+        });
+      }
 
-  const button = form.querySelector('button[type="submit"]');
-  const notice = document.getElementById('joinNotice');
-  const originalText = button.textContent;
-
-  button.disabled = true;
-  button.textContent = 'Submitting...';
-  notice.style.display = 'block';
-  notice.textContent = 'Submitting your registration...';
-
-  try {
-    const data = Object.fromEntries(new FormData(form).entries());
-
-    const response = await fetch('/api/register', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    });
-
-    const result = await response.json().catch(() => ({}));
-
-    if (!response.ok || !result.ok) {
-      throw new Error(result.error || 'Could not submit your registration.');
-    }
-
-    notice.textContent = result.message;
-    form.reset();
-  } catch (error) {
-    notice.textContent = error.message;
-  } finally {
-    button.disabled = false;
-    button.textContent = originalText;
-  }
-});
+      const contactForm = document.getElementById('contactForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          if (!contactForm.reportValidity()) return;
+          const notice = document.getElementById('contactNotice');
+          if (notice) {
+            notice.textContent = 'Thank you for your message. Please contact the 2717 team directly while our online contact form is being connected.';
+            notice.style.display = 'block';
+          }
+        });
+      }
+    })();
   </script>
   <script>
     (async () => { try { const r = await fetch('/api/content'); if (!r.ok) return; const { items } = await r.json(); const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); const ms = items.filter(x => x.category === 'membership'), cs = items.filter(x => x.category === 'class'), ps = items.filter(x => x.category === 'profile'); if (ms.length) { const founders = ms.filter(x => ['founders', 'second-founders'].includes(x.id)); const weekly = ms.filter(x => !['founders', 'second-founders'].includes(x.id)); const founderTarget = document.querySelector('#membership>.founders'); if (founderTarget) founderTarget.innerHTML = founders.map(x => `<article class="founder"><span class="limited">${esc(x.tier || '2717 membership')}</span><h3>${esc(x.title)}</h3><div class="price">$${Number(x.price) || 0} <small>${esc(x.unit || '/ week')}</small></div><p class="lead">${esc(x.description)}</p><a class="btn" href="register.html?plan=${encodeURIComponent(x.title + ' — $' + (Number(x.price) || 0) + (x.unit || '/week'))}">Enquire now</a></article>`).join(''); const target = document.querySelector('#membership .pricing'); if (target) { target.innerHTML = '<div class="eyebrow">Membership options</div><div class="grid">' + weekly.map(x => `<article class="card plan"><div class="tier">${esc(x.tier || '2717 membership')}</div><h3>${esc(x.title)}</h3><div class="price">$${Number(x.price) || 0} <small>${esc(x.unit || '/ week')}</small></div><p>${esc(x.description)}</p><ul><li>✓ Train with the 2717 community</li><li>✓ Coaching and support</li></ul><a class="btn" href="register.html?plan=${encodeURIComponent(x.title + ' — $' + (Number(x.price) || 0) + (x.unit || '/week'))}">Enquire now</a></article>`).join('') + '</div>' } } if (cs.length) { const target = document.querySelector('#classes .class-grid'); if (target) target.innerHTML = cs.map(x => `<article class="card class-card">${x.image ? `<img class="class-photo" src="${esc(x.image)}" alt="${esc(x.title)}">` : ''}<div class="class-copy"><div class="eyebrow">2717 Training</div><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p></div></article>`).join('') } if (ps.length) { const target = document.querySelector('#who-we-are .founders'); if (target) target.innerHTML = ps.map(x => `<article class="founder">${x.image ? `<img class="class-photo" style="margin-bottom:18px" src="${esc(x.image)}" alt="${esc(x.title)}">` : ''}<span class="limited">${esc(x.role || '2717 profile')}</span><h3>${esc(x.title)}</h3><p class="lead">${esc(x.description)}</p></article>`).join('') } } catch (e) { console.warn('2717 content update unavailable', e) } })();
@@ -1899,11 +1574,11 @@
       root.addEventListener('focusin', stop);
       root.addEventListener('focusout', start);
       document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
-      root.addEventListener('touchstart', e => { startX = e.changedTouches[0].clientX; }, { passive: true });
+      root.addEventListener('touchstart', e => { startX = e.changedTouches[0].clientX; }, {passive:true});
       root.addEventListener('touchend', e => {
         const delta = e.changedTouches[0].clientX - startX;
         if (Math.abs(delta) > 45) { show(active + (delta < 0 ? 1 : -1)); start(); }
-      }, { passive: true });
+      }, {passive:true});
       show(0); start();
     })();
   </script>
@@ -1961,3 +1636,5 @@
     }
   }
 </style>
+
+
