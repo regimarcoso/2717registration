@@ -151,6 +151,89 @@
                 flex-direction: column
             }
         }
+
+        .admin-members-section {
+            margin-top: 40px;
+            padding: 25px;
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 12px;
+            color: #fff;
+        }
+
+        .members-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .members-header h2 {
+            margin: 0 0 6px;
+            font-size: 22px;
+        }
+
+        .members-header p {
+            color: #aaa;
+            margin: 0;
+        }
+
+        #refreshMembers {
+            padding: 10px 18px;
+            background: #fff;
+            color: #111;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .members-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .members-table {
+            width: 100%;
+            min-width: 1100px;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .members-table th,
+        .members-table td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #333;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .members-table th {
+            background: #222;
+            color: #fff;
+        }
+
+        .members-table td {
+            color: #ccc;
+        }
+
+        .members-table tbody tr:hover {
+            background: #1d1d1d;
+        }
+
+        #membersStatus {
+            color: #aaa;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 700px) {
+            .members-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
     </style>
 </head>
 
@@ -159,10 +242,10 @@
         <div><b style="font-size:22px">2717 ADMIN</b>
             <div style="color:#999;font-size:11px">Website content management</div>
         </div>
-<div style="display:flex;gap:18px;flex-wrap:wrap">
-  <a href="registrations.html" style="color:white">View registrations</a>
-  <a href="gym.html" style="color:white">← View gym page</a>
-</div>
+        <div style="display:flex;gap:18px;flex-wrap:wrap">
+            <a href="registrations.html" style="color:white">View registrations</a>
+            <a href="gym.html" style="color:white">← View gym page</a>
+        </div>
     </header>
     <main>
         <section id="login" class="panel">
@@ -202,11 +285,158 @@
                     id="save">Save all changes</button>
                 <div id="saveMsg" class="status"></div>
             </div>
+            <!-- REGISTERED MEMBERS SECTION -->
+            <section class="admin-members-section">
+                <div class="members-header">
+                    <div>
+                        <h2>Registered Members</h2>
+                        <p>View and manage submitted membership registrations.</p>
+                    </div>
+
+                    <button type="button" id="refreshMembers">
+                        Refresh Members
+                    </button>
+                </div>
+
+                <p id="membersStatus">Loading registered members...</p>
+
+                <div class="members-table-wrapper">
+                    <table class="members-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Member Name</th>
+                                <th>Date of Birth</th>
+                                <th>Mobile</th>
+                                <th>Email</th>
+                                <th>Membership</th>
+                                <th>Address</th>
+                                <th>Registration Date</th>
+                                <th>Email Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="membersTableBody">
+                            <tr>
+                                <td colspan="9">Loading members...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
         </section>
+
     </main>
     <script>
         const $ = s => document.querySelector(s); let items = [], tab = 'membership'; async function api(path, opts = {}) { let r = await fetch('/api/' + path, { credentials: 'same-origin', headers: { 'content-type': 'application/json', ...(opts.headers || {}) }, ...opts }); let d = await r.json().catch(() => ({})); if (!r.ok) throw Error(d.error || 'Request failed'); return d } function show(id, on) { $(id).classList.toggle('hidden', !on) } async function check() { try { let d = await api('auth/me'); show('#login', false); show('#dashboard', true); if (d.mustChangePassword) { show('#passwordPanel', true); show('#manager', false) } else { show('#passwordPanel', false); show('#manager', true); await load() } } catch { show('#login', true); show('#dashboard', false) } } $('#loginForm').onsubmit = async e => { e.preventDefault(); $('#loginMsg').textContent = 'Signing in…'; try { let f = new FormData(e.target); let d = await api('auth/login', { method: 'POST', body: JSON.stringify({ username: f.get('username'), password: f.get('password') }) }); show('#login', false); show('#dashboard', true); if (d.mustChangePassword) { show('#passwordPanel', true); show('#manager', false) } else { await load(); show('#manager', true) } } catch (x) { $('#loginMsg').textContent = x.message } }; $('#passwordForm').onsubmit = async e => { e.preventDefault(); try { let f = new FormData(e.target); await api('auth/password', { method: 'POST', body: JSON.stringify({ password: f.get('password') }) }); $('#passwordMsg').textContent = 'Password updated.'; show('#passwordPanel', false); show('#manager', true); await load() } catch (x) { $('#passwordMsg').textContent = x.message } }; $('#logout').onclick = async () => { await api('auth/logout', { method: 'POST', body: '{}' }); location.reload() }; async function load() { let d = await api('admin/content'); items = d.items; render() } document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('active', x === b)); render() }); function render() { let list = items.filter(x => x.category === tab); $('#items').innerHTML = list.map((x) => `<article class="item" data-id="${x.id}"><div class="itemtop"><b>${esc(x.title)}</b><label><input type="checkbox" class="enabled" ${x.enabled ? 'checked' : ''} style="width:auto"> Enabled</label></div><div class="field"><label>Title</label><input class="title" value="${esc(x.title)}"></div><div class="field"><label>Description</label><textarea class="description">${esc(x.description || '')}</textarea></div>${tab === 'membership' ? `<div class="row"><div class="field"><label>Price (NZD)</label><input class="price" type="number" min="0" step="0.01" value="${Number(x.price) || 0}"></div><div class="field"><label>Price unit</label><input class="unit" value="${esc(x.unit || ' / week')}"></div></div><div class="field"><label>Small label</label><input class="tier" value="${esc(x.tier || '')}"></div>` : ''}${tab === 'class' || tab === 'profile' ? `<div class="field"><label>${tab === 'class' ? 'Class photo' : 'Profile photo'} (upload image)</label><input class="imagefile" type="file" accept="image/*"><input class="image" type="hidden" value="${esc(x.image || '')}">${x.image ? `<img class="thumb" src="${esc(x.image)}" alt="Current image">` : ''}</div>` : ''}${tab === 'profile' ? `<div class="field"><label>Profile title / role</label><input class="role" value="${esc(x.role || '')}"></div>` : ''}<button class="btn danger delete">Delete</button></article>`).join('') || '<p style="color:#aaa">No items in this section yet.</p>'; document.querySelectorAll('.item').forEach(el => { let x = items.find(i => i.id === el.dataset.id); el.querySelector('.delete').onclick = () => { items = items.filter(i => i !== x); render() }; let fi = el.querySelector('.imagefile'); if (fi) fi.onchange = async () => { let file = fi.files[0]; if (!file) return; if (file.size > 1000000) { alert('Please choose an image under 1 MB.'); fi.value = ''; return } let data = await new Promise((res, rej) => { let r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file) }); el.querySelector('.image').value = data; x.image = data; } }) } function esc(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) } $('#add').onclick = () => { let id = tab + '-' + crypto.randomUUID(); items.push({ id, category: tab, title: tab === 'membership' ? 'New membership' : tab === 'class' ? 'New class' : 'New profile', description: '', price: 0, unit: ' / week', enabled: 1, sort_order: items.length, image: '', role: '' }); render() }; $('#save').onclick = async () => { let els = [...document.querySelectorAll('.item')]; for (let el of els) { let x = items.find(i => i.id === el.dataset.id); x.title = el.querySelector('.title').value.trim(); x.description = el.querySelector('.description').value; x.enabled = el.querySelector('.enabled').checked ? 1 : 0; if (el.querySelector('.price')) x.price = Number(el.querySelector('.price').value); if (el.querySelector('.unit')) x.unit = el.querySelector('.unit').value; if (el.querySelector('.tier')) x.tier = el.querySelector('.tier').value; if (el.querySelector('.image')) x.image = el.querySelector('.image').value; if (el.querySelector('.role')) x.role = el.querySelector('.role').value } try { await api('admin/content', { method: 'PUT', body: JSON.stringify({ items }) }); $('#saveMsg').textContent = 'Saved. Enabled content is now live on the public page.'; await load() } catch (e) { $('#saveMsg').textContent = e.message } }; check();
     </script>
 </body>
+<script>
+    async function loadRegisteredMembers() {
+        const status = document.getElementById("membersStatus");
+        const tableBody = document.getElementById("membersTableBody");
+
+        status.textContent = "Loading registered members...";
+
+        try {
+            const response = await fetch("/api/admin/registrations", {
+                method: "GET",
+                credentials: "same-origin"
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Unable to load registrations.");
+            }
+
+            const members = data.registrations || [];
+
+            if (members.length === 0) {
+                tableBody.innerHTML = `
+                <tr>
+                    <td colspan="9">No registered members found.</td>
+                </tr>
+            `;
+
+                status.textContent = "0 registered members";
+                return;
+            }
+
+            tableBody.innerHTML = members.map(member => `
+            <tr>
+                <td>${escapeMemberHTML(member.id)}</td>
+
+                <td>
+                    <strong>
+                        ${escapeMemberHTML(member.first_name)}
+                        ${escapeMemberHTML(member.last_name)}
+                    </strong>
+                </td>
+
+                <td>${escapeMemberHTML(member.date_of_birth)}</td>
+
+                <td>${escapeMemberHTML(member.mobile)}</td>
+
+                <td>${escapeMemberHTML(member.email)}</td>
+
+                <td>${escapeMemberHTML(member.membership || "Not specified")}</td>
+
+                <td>
+                    ${escapeMemberHTML(member.address)},
+                    ${escapeMemberHTML(member.suburb)},
+                    ${escapeMemberHTML(member.city)},
+                    ${escapeMemberHTML(member.postcode)}
+                </td>
+
+                <td>${formatMemberDate(member.created_at)}</td>
+
+                <td>${escapeMemberHTML(member.email_status || "Pending")}</td>
+            </tr>
+        `).join("");
+
+            status.textContent = `${members.length} registered member(s)`;
+
+        } catch (error) {
+            console.error("Members loading error:", error);
+
+            tableBody.innerHTML = `
+            <tr>
+                <td colspan="9">Unable to load registered members.</td>
+            </tr>
+        `;
+
+            status.textContent = error.message;
+        }
+    }
+
+    function escapeMemberHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
+    }
+
+    function formatMemberDate(value) {
+        if (!value) return "—";
+
+        const date = new Date(value);
+
+        if (isNaN(date.getTime())) return escapeMemberHTML(value);
+
+        return date.toLocaleDateString("en-NZ");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        loadRegisteredMembers();
+
+        document
+            .getElementById("refreshMembers")
+            .addEventListener("click", loadRegisteredMembers);
+    });
+</script>
 
 </html>
