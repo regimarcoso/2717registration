@@ -1,0 +1,43 @@
+2717 GYM WEBSITE — ADMIN DASHBOARD SETUP
+
+Included
+- gym.html updated with consistent membership cards and selected gym photos.
+- admin.html secure admin dashboard.
+- Cloudflare Pages Functions API and D1 schema/migrations.
+- Content records for memberships, classes and Who We Are profiles.
+
+IMPORTANT SECURITY
+- The supplied temporary password is stored only as a PBKDF2-SHA256 hash in the seed migration, not as plain text.
+- First login forces you to set a new password (12+ characters).
+- Sessions use an HttpOnly, Secure, SameSite=Strict cookie.
+- Set a long random SESSION_SECRET in Cloudflare Pages environment variables.
+- Do not share the temporary credential. Change it immediately after first sign-in.
+
+CLOUDFLARE SETUP
+1. In Cloudflare Dashboard, open Workers & Pages > D1 SQL Database and create a database named 2717-content.
+2. Copy the database ID into wrangler.toml, replacing REPLACE_WITH_YOUR_D1_DATABASE_ID.
+3. Run migrations from the project root using Wrangler: wrangler d1 migrations apply 2717-content --remote
+4. In Pages project settings, add a D1 database binding named DB and select 2717-content.
+5. Add an environment variable SESSION_SECRET with a long random value (at least 32 random characters). Set it for Production and Preview as required.
+6. Deploy the entire project root to Cloudflare Pages. Keep functions/ and migrations/ at the project root alongside gym.html.
+7. Open /admin.html, sign in with username admin and the temporary password you provided in chat, then immediately change it.
+
+LOCAL DEVELOPMENT
+- Install Wrangler: npm install -g wrangler
+- Authenticate: wrangler login
+- Create DB: wrangler d1 create 2717-content
+- Apply migrations: wrangler d1 migrations apply 2717-content --remote
+- Use Cloudflare Pages dev with a local D1 binding for testing.
+
+PHOTO SELECTION
+- Functional HIIT: group conditioning / circuit workout photo.
+- Strength Classes: barbell strength lift photo.
+- Personal Trainer: coach assisting a member during a strength movement.
+- Additional uploaded photos are in assets/classes/ and can be selected/uploaded from Admin.
+
+NOTES
+- The public page dynamically loads enabled memberships, classes and profiles from /api/content.
+- Admin content changes are persisted in D1. Admin can add, edit, enable/disable, delete, and upload images for class/profile records. Membership prices are editable.
+- Admin image uploads are limited to 1 MB each and stored as data URLs in D1. For a large image library, use Cloudflare R2 instead.
+- Trial enquiries, Influx membership sign-up and barbershop appointments remain separate existing workflows.
+- Before production, test admin login, password change, saving content, disabled content visibility, and image upload on the Preview deployment.

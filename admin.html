@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>2717 Admin</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #090909;
+            color: #f7f7f7;
+            font: 14px Arial, sans-serif
+        }
+
+        header {
+            padding: 22px 5%;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        h1,
+        h2,
+        h3 {
+            text-transform: uppercase;
+            letter-spacing: -.5px
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 35px 5%
+        }
+
+        .panel {
+            background: #151515;
+            border: 1px solid #383838;
+            padding: 22px;
+            margin: 18px 0
+        }
+
+        .field {
+            margin: 12px 0
+        }
+
+        .field label {
+            display: block;
+            color: #aaa;
+            font-size: 11px;
+            text-transform: uppercase;
+            margin-bottom: 7px
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            background: #080808;
+            color: #fff;
+            border: 1px solid #555
+        }
+
+        textarea {
+            min-height: 85px
+        }
+
+        .btn {
+            padding: 11px 16px;
+            border: 1px solid #fff;
+            background: #fff;
+            color: #080808;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 5px 5px 5px 0
+        }
+
+        .btn.secondary {
+            background: transparent;
+            color: white;
+            border-color: #666
+        }
+
+        .btn.danger {
+            border-color: #a44;
+            color: #faa;
+            background: transparent
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .tab.active {
+            background: #aaa
+        }
+
+        .item {
+            border: 1px solid #444;
+            padding: 16px;
+            margin: 12px 0;
+            background: #101010
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .status {
+            color: #aaa;
+            margin: 12px 0
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        .itemtop {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px
+        }
+
+        .thumb {
+            width: 110px;
+            height: 85px;
+            object-fit: cover;
+            display: block;
+            margin: 8px 0
+        }
+
+        @media(max-width:650px) {
+            .row {
+                grid-template-columns: 1fr
+            }
+
+            header {
+                align-items: flex-start;
+                gap: 12px;
+                flex-direction: column
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div><b style="font-size:22px">2717 ADMIN</b>
+            <div style="color:#999;font-size:11px">Website content management</div>
+        </div><a href="gym.html" style="color:white">← View gym page</a>
+    </header>
+    <main>
+        <section id="login" class="panel">
+            <h1>Admin sign in</h1>
+            <p style="color:#aaa">Sign in to manage memberships, classes and Who We Are profiles.</p>
+            <form id="loginForm">
+                <div class="field"><label>Username</label><input name="username" value="admin" autocomplete="username"
+                        required></div>
+                <div class="field"><label>Password</label><input name="password" type="password"
+                        autocomplete="current-password" required></div><button class="btn">Sign in</button>
+            </form>
+            <div id="loginMsg" class="status"></div>
+        </section>
+        <section id="dashboard" class="hidden">
+            <div id="passwordPanel" class="panel hidden">
+                <h2>Change your temporary password</h2>
+                <p style="color:#aaa">For security, choose a new password of at least 12 characters before continuing.
+                </p>
+                <form id="passwordForm">
+                    <div class="field"><label>New password</label><input name="password" type="password" minlength="12"
+                            required></div><button class="btn">Update password</button>
+                </form>
+                <div id="passwordMsg" class="status"></div>
+            </div>
+            <div id="manager" class="hidden">
+                <div class="itemtop">
+                    <div>
+                        <h1>Manage your gym website</h1>
+                        <p style="color:#aaa">Changes are saved to your Cloudflare D1 database and displayed on the
+                            public gym page.</p>
+                    </div><button class="btn secondary" id="logout">Sign out</button>
+                </div>
+                <div class="tabs"><button class="btn tab active" data-tab="membership">Memberships</button><button
+                        class="btn tab" data-tab="class">Classes</button><button class="btn tab" data-tab="profile">Who
+                        We Are</button></div>
+                <div id="items"></div><button class="btn" id="add">+ Add new item</button><button class="btn secondary"
+                    id="save">Save all changes</button>
+                <div id="saveMsg" class="status"></div>
+            </div>
+        </section>
+    </main>
+    <script>
+        const $ = s => document.querySelector(s); let items = [], tab = 'membership'; async function api(path, opts = {}) { let r = await fetch('/api/' + path, { credentials: 'same-origin', headers: { 'content-type': 'application/json', ...(opts.headers || {}) }, ...opts }); let d = await r.json().catch(() => ({})); if (!r.ok) throw Error(d.error || 'Request failed'); return d } function show(id, on) { $(id).classList.toggle('hidden', !on) } async function check() { try { let d = await api('auth/me'); show('#login', false); show('#dashboard', true); if (d.mustChangePassword) { show('#passwordPanel', true); show('#manager', false) } else { show('#passwordPanel', false); show('#manager', true); await load() } } catch { show('#login', true); show('#dashboard', false) } } $('#loginForm').onsubmit = async e => { e.preventDefault(); $('#loginMsg').textContent = 'Signing in…'; try { let f = new FormData(e.target); let d = await api('auth/login', { method: 'POST', body: JSON.stringify({ username: f.get('username'), password: f.get('password') }) }); show('#login', false); show('#dashboard', true); if (d.mustChangePassword) { show('#passwordPanel', true); show('#manager', false) } else { await load(); show('#manager', true) } } catch (x) { $('#loginMsg').textContent = x.message } }; $('#passwordForm').onsubmit = async e => { e.preventDefault(); try { let f = new FormData(e.target); await api('auth/password', { method: 'POST', body: JSON.stringify({ password: f.get('password') }) }); $('#passwordMsg').textContent = 'Password updated.'; show('#passwordPanel', false); show('#manager', true); await load() } catch (x) { $('#passwordMsg').textContent = x.message } }; $('#logout').onclick = async () => { await api('auth/logout', { method: 'POST', body: '{}' }); location.reload() }; async function load() { let d = await api('admin/content'); items = d.items; render() } document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('active', x === b)); render() }); function render() { let list = items.filter(x => x.category === tab); $('#items').innerHTML = list.map((x) => `<article class="item" data-id="${x.id}"><div class="itemtop"><b>${esc(x.title)}</b><label><input type="checkbox" class="enabled" ${x.enabled ? 'checked' : ''} style="width:auto"> Enabled</label></div><div class="field"><label>Title</label><input class="title" value="${esc(x.title)}"></div><div class="field"><label>Description</label><textarea class="description">${esc(x.description || '')}</textarea></div>${tab === 'membership' ? `<div class="row"><div class="field"><label>Price (NZD)</label><input class="price" type="number" min="0" step="0.01" value="${Number(x.price) || 0}"></div><div class="field"><label>Price unit</label><input class="unit" value="${esc(x.unit || ' / week')}"></div></div><div class="field"><label>Small label</label><input class="tier" value="${esc(x.tier || '')}"></div>` : ''}${tab === 'class' || tab === 'profile' ? `<div class="field"><label>${tab === 'class' ? 'Class photo' : 'Profile photo'} (upload image)</label><input class="imagefile" type="file" accept="image/*"><input class="image" type="hidden" value="${esc(x.image || '')}">${x.image ? `<img class="thumb" src="${esc(x.image)}" alt="Current image">` : ''}</div>` : ''}${tab === 'profile' ? `<div class="field"><label>Profile title / role</label><input class="role" value="${esc(x.role || '')}"></div>` : ''}<button class="btn danger delete">Delete</button></article>`).join('') || '<p style="color:#aaa">No items in this section yet.</p>'; document.querySelectorAll('.item').forEach(el => { let x = items.find(i => i.id === el.dataset.id); el.querySelector('.delete').onclick = () => { items = items.filter(i => i !== x); render() }; let fi = el.querySelector('.imagefile'); if (fi) fi.onchange = async () => { let file = fi.files[0]; if (!file) return; if (file.size > 1000000) { alert('Please choose an image under 1 MB.'); fi.value = ''; return } let data = await new Promise((res, rej) => { let r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file) }); el.querySelector('.image').value = data; x.image = data; } }) } function esc(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) } $('#add').onclick = () => { let id = tab + '-' + crypto.randomUUID(); items.push({ id, category: tab, title: tab === 'membership' ? 'New membership' : tab === 'class' ? 'New class' : 'New profile', description: '', price: 0, unit: ' / week', enabled: 1, sort_order: items.length, image: '', role: '' }); render() }; $('#save').onclick = async () => { let els = [...document.querySelectorAll('.item')]; for (let el of els) { let x = items.find(i => i.id === el.dataset.id); x.title = el.querySelector('.title').value.trim(); x.description = el.querySelector('.description').value; x.enabled = el.querySelector('.enabled').checked ? 1 : 0; if (el.querySelector('.price')) x.price = Number(el.querySelector('.price').value); if (el.querySelector('.unit')) x.unit = el.querySelector('.unit').value; if (el.querySelector('.tier')) x.tier = el.querySelector('.tier').value; if (el.querySelector('.image')) x.image = el.querySelector('.image').value; if (el.querySelector('.role')) x.role = el.querySelector('.role').value } try { await api('admin/content', { method: 'PUT', body: JSON.stringify({ items }) }); $('#saveMsg').textContent = 'Saved. Enabled content is now live on the public page.'; await load() } catch (e) { $('#saveMsg').textContent = e.message } }; check();
+    </script>
+</body>
+
+</html>

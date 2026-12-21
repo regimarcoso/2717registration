@@ -1,0 +1,23 @@
+2717 INFLUX TEST SETUP
+
+MEMBERSHIP SIGNUP
+The previous value '2717-membership' was rejected by Influx as an invalid facility identifier. It has been removed so the page no longer submits a known-invalid value.
+
+To connect signup:
+1. Log in to InfluxClub.
+2. Open Comms > Forms.
+3. Open the built-in Signup form (not Register).
+4. Copy the exact Slug shown on that Signup form. Influx documentation says the slug is auto-generated for each form and must be unique within the account.
+5. Open influx-config.js and set window.INFLUX_2717_SIGNUP_SLUG to that exact slug, retaining the quotes.
+
+Example only (replace with the actual slug shown in your account):
+window.INFLUX_2717_SIGNUP_SLUG = 'the-exact-slug-from-influx';
+
+The test concession name supplied was: test_concession. This is kept as a separate config value and must not be assumed to be the form slug. Ask Influx support if the Signup form requires that concession/pass to be attached or selected in its configuration.
+
+TIMETABLE
+The Gym live member booking section uses: Influx.timetable({slug:'2717-testing'});
+
+Both embeds load the official Influx library from https://cdn.influxhq.com/static/embedinflux.js.
+
+The membership form cannot display until Influx supplies or confirms the correct Signup form slug for the test club. Do not use live payment credentials for testing.

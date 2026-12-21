@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>2717 | Gym & Barbershop</title>
+  <meta name="description" content="2717 brings together a faith-led training community and 2717 Barbershop.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080808;
+      --white: #f7f7f5
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--white);
+      font-family: Arial, sans-serif
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .top {
+      padding: 22px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #333;
+      background: #080808
+    }
+
+    .brand {
+      font-size: 42px;
+      font-weight: 1000;
+      letter-spacing: -4px
+    }
+
+    .brand span {
+      color: #aaa
+    }
+
+    .tag {
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: #aaa;
+      margin-left: 13px;
+      border-left: 1px solid #777;
+      padding-left: 13px;
+      display: inline-block;
+      line-height: 1.6
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      align-items: center
+    }
+
+    nav a {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #ccc;
+      font-weight: bold
+    }
+
+    .hero {
+         min-height: 400px;
+      padding: 90px 7% 70px;
+      text-align: center;
+        filter: grayscale(1);
+      background:url(assets/2717header2.png) center/cover
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #bbb;
+      font-weight: bold
+    }
+
+    .hero h1 {
+      font-size: clamp(72px, 13vw, 150px);
+      line-height: .8;
+      letter-spacing: -8px;
+      margin: 28px 0 20px
+    }
+
+    .hero h1 span {
+      color: #aaa
+    }
+
+    .hero p {
+      color: #ccc;
+      max-width: 650px;
+      margin: auto;
+      line-height: 1.8;
+      font-size: 15px
+    }
+
+    .choices {
+      padding: 75px 7%;
+      max-width: 1250px;
+      margin: auto
+    }
+
+    .choices h2 {
+      text-align: center;
+      font-size: clamp(35px, 5vw, 60px);
+      letter-spacing: -3px;
+      text-transform: uppercase;
+      margin: 15px 0 40px
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px
+    }
+
+    .card {
+      min-height: 480px;
+      border: 1px solid #444;
+      position: relative;
+      display: flex;
+      align-items: end;
+      overflow: hidden;
+      background-color: #171717
+    }
+
+    .gym {
+      background: url('assets/indexgym.png') center/contain;
+      background-repeat: no-repeat
+    }
+
+    .barber {
+      background: url('assets/indexbarbershop.png') center/contain;
+      background-repeat: no-repeat
+    }
+
+    .card:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #000 0%, #0009 25%, #0002 100%)
+    }
+
+    .cardcontent {
+      position: relative;
+      padding: 34px;
+      width: 100%
+    }
+
+    .card .eyebrow {
+      color: #ddd
+    }
+
+    .card h3 {
+      font-size: clamp(40px, 6vw, 68px);
+      line-height: .9;
+      letter-spacing: -3px;
+      text-transform: uppercase;
+      margin: 15px 0
+    }
+
+    .card p {
+      color: #ccc;
+      line-height: 1.7;
+      max-width: 440px;
+      font-size: 13px
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      background: #f7f7f5;
+      color: #080808;
+      padding: 15px 22px;
+      font-size: 10px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      font-weight: 900;
+      border: 1px solid #fff
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: #fff
+    }
+
+    .values {
+      padding: 30px 7% 65px;
+      text-align: center;
+      color: #aaa;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase
+    }
+
+    footer {
+      border-top: 1px solid #333;
+      padding: 28px 7%;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: #888;
+      font-size: 10px
+    }
+
+    @media(max-width:720px) {
+      .top {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column
+      }
+
+      nav {
+        gap: 15px;
+        flex-wrap: wrap
+      }
+
+      .cards {
+        grid-template-columns: 1fr
+      }
+
+      .card {
+        min-height: 420px
+      }
+
+      .hero h1 {
+        letter-spacing: -4px
+      }
+
+      .choices {
+        padding: 55px 6%
+      }
+    }
+
+    .official-logo {
+      width: 76px;
+      height: 70px
+    }
+
+    nav {
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end
+    }
+
+    nav a {
+      font-size: 9px
+    }
+    
+
+    .official-brand {
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+      line-height: 0
+    }
+
+    .official-logo {
+      display: block;
+      width: 108px;
+      height: 94px;
+      object-fit: contain;
+      object-position: center
+    }
+
+    .tag {
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: #aaa;
+      margin-left: 12px;
+      border-left: 1px solid #777;
+      padding-left: 12px;
+      display: inline-block;
+      line-height: 1.6;
+      white-space: nowrap
+    }
+
+    @media(max-width:760px) {
+
+      header,
+      .top {
+        gap: 10px;
+        align-items: center
+      }
+
+      .official-logo {
+        width: 76px;
+        height: 70px
+      }
+
+      .tag {
+        font-size: 7px;
+        letter-spacing: 1px;
+        margin-left: 6px;
+        padding-left: 7px
+      }
+
+      nav {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end
+      }
+
+      nav a {
+        font-size: 9px
+      }
+    }
+
+    /* Brand tagline alignment */
+    .official-brand {
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+      line-height: 0
+    }
+
+    .tag {
+      display: inline-block;
+      text-align: left;
+      margin-left: 5px;
+      padding-left: 0;
+      border-left: 0;
+      line-height: 1.35;
+      white-space: nowrap
+    }
+
+    @media(max-width:760px) {
+      .tag {
+        margin-left: 4px;
+        padding-left: 0;
+        text-align: left
+      }
+    }
+
+    /* Final brand lockup: larger crisp logo with tagline immediately beside it */
+    header .official-brand {
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+      line-height: 0;
+      margin: 0;
+      padding: 0
+    }
+
+    header .official-logo {
+      display: block;
+      width: 142px;
+      height: 132px;
+      max-width: none;
+      object-fit: contain;
+      object-position: center;
+      image-rendering: auto
+    }
+
+    header .tag {
+      display: inline-block;
+      flex: 0 0 auto;
+      text-align: left;
+      white-space: nowrap;
+      margin: 0 0 0 8px;
+      padding: 0;
+      border: 0;
+      line-height: 1.35;
+      font-size: 10px;
+      letter-spacing: 1.8px;
+      color: #aaa;
+      text-transform: uppercase
+    }
+
+    @media(max-width:760px) {
+      header .official-logo {
+        width: 104px;
+        height: 98px
+      }
+
+      header .tag {
+        font-size: 8px;
+        letter-spacing: 1px;
+        margin-left: 6px;
+        line-height: 1.35
+      }
+    }
+
+    /* Official 2717 logo — larger, clean and without a separate tagline */
+    header .official-brand {
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+      line-height: 0;
+      margin: 0;
+      padding: 0
+    }
+
+    header .official-logo {
+      display: block;
+      width: 220px;
+      height: 150px;
+      max-width: none;
+      object-fit: contain;
+      object-position: left center;
+      image-rendering: auto
+    }
+
+    header .tag {
+      display: none !important
+    }
+
+    @media(max-width:760px) {
+      header .official-logo {
+        width: 154px;
+        height: 108px
+      }
+    }
+
+    /* Updated official 2717 logo sizing */
+    header .official-brand {
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+      line-height: 0;
+      margin: 0;
+      padding: 0
+    }
+
+    header .official-logo {
+      display: block;
+      width: 270px;
+      height: 175px;
+      max-width: none;
+      object-fit: contain;
+      object-position: left center;
+      image-rendering: auto
+    }
+
+    @media(max-width:760px) {
+      header .official-logo {
+        width: 190px;
+        height: 125px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top"><a class="brand official-brand" href="index.html" aria-label="2717 home"><img
+        class="official-logo" src="assets/2717_official_logo.png" alt="2717 Gym + Barber official logo"></a>
+    <nav><a href="gym.html">The Gym</a><a href="barbershop.html">2717 Barbershop</a></nav>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">Faith · Strength · Craft · Community</div>
+    <h1>2717</h1>
+    <p>One community, built on purpose. Train with intention at 2717 Gym, or sharpen your style at 2717 Barbershop. Two experiences, one home.</p>
+  </section>
+  <main class="choices">
+    <div class="eyebrow" style="text-align:center">Choose your 2717 experience</div>
+    <h2>Stronger in every way.</h2>
+    <div class="cards"><a class="card gym" href="gym.html">
+        <div class="cardcontent">
+          <div class="eyebrow">Faith · Fitness · Purpose</div>
+          <h3>2717<br>Gym</h3>
+          <p>A training community committed to discipline, strength, faith and Kingdom impact. Explore memberships,
+            classes and group training.</p><span class="btn">Explore the gym</span>
+        </div>
+      </a><a class="card barber" href="barbershop.html">
+        <div class="cardcontent">
+          <div class="eyebrow">Precision · Craft · Community</div>
+          <h3>2717 Barbershop</h3>
+          <p>Sharp cuts, clean details and good conversation. Explore barber services, view the lookbook and book a cut.
+          </p><span class="btn">Visit the barbershop</span>
+        </div>
+      </a></div>
+  </main>
+  <div class="values">One name · One community · 2717</div>
+  <footer><span>Created by RegiMarcoso©. ALL RIGHTS RESERVED.</span><span>2717 Gym | Barbershop</span></footer>
+</body>
+
+</html>
+<style>
+  /* 2717 official logo update */
+  header,
+  .top {
+    min-height: 95px;
+    height: 95px;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    box-sizing: border-box
+  }
+
+  header .official-brand,
+  .top .official-brand {
+    height: 95px;
+    display: flex;
+    align-items: center
+  }
+
+  header .official-logo,
+  .top .official-logo {
+    display: block;
+    width: 285px;
+    height: 88px;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: left center
+  }
+
+  @media(max-width:760px) {
+
+    header,
+    .top {
+      height: auto;
+      min-height: 82px;
+      padding-top: 8px !important;
+      padding-bottom: 8px !important
+    }
+
+    header .official-brand,
+    .top .official-brand {
+      height: 64px
+    }
+
+    header .official-logo,
+    .top .official-logo {
+      width: 190px;
+      height: 64px
+    }
+  }
+</style>

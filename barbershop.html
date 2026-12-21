@@ -1,0 +1,1523 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>2717 Barbershop </title>
+  <meta name="description" content="2717 Barbershop — sharp cuts, clean details and good conversation.">
+  <style>
+    :root {
+      --bg: #080808;
+      --panel: #151515;
+      --white: #f7f7f5;
+      --muted: #aaa;
+      --line: #383838;
+      --accent: #c9b58b
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--white);
+      font-family: Arial, sans-serif
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #080808f5;
+      border-bottom: 1px solid #333;
+      padding: 14px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    .brand {
+      font-size: 29px;
+      font-weight: 1000;
+      letter-spacing: -2px
+    }
+
+    .brand small {
+      font-size: 8px;
+      letter-spacing: 2px;
+      line-height: 1.5;
+      color: #aaa;
+      border-left: 1px solid #777;
+      padding-left: 11px;
+      margin-left: 9px;
+      display: inline-block
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      align-items: center
+    }
+
+    nav a {
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #ccc;
+      font-weight: bold
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 21px;
+      background: #f7f7f5;
+      color: #080808;
+      border: 1px solid #f7f7f5;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: #fff
+    }
+
+    .ghost {
+      background: transparent;
+      color: #fff;
+      border-color: #777
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 900;
+      color: var(--accent)
+    }
+
+    .hero {
+      min-height: 590px;
+      display: flex;
+      align-items: center;
+      padding: 75px 7%;
+      background: linear-gradient(90deg, #000e, #0009, #0003), url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1800&q=85') center/cover
+    }
+
+    .hero h1 {
+      font-size: clamp(55px, 10vw, 115px);
+      line-height: .84;
+      letter-spacing: -6px;
+      margin: 22px 0;
+      text-transform: uppercase
+    }
+
+    .hero h1 span {
+      color: var(--accent)
+    }
+
+    .hero h2 {
+      font-size: 18px;
+      letter-spacing: 3px;
+      text-transform: uppercase
+    }
+
+    .hero p,
+    .lead {
+      max-width: 620px;
+      color: #bbb;
+      line-height: 1.85;
+      font-size: 13px
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 25px
+    }
+
+    .strip {
+      background: #eae7df;
+      color: #111;
+      text-align: center;
+      padding: 18px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: bold
+    }
+
+    .section {
+      padding: 75px 7%
+    }
+
+    .alt {
+      background: #111
+    }
+
+    .section h2 {
+      font-size: clamp(36px, 6vw, 66px);
+      line-height: .95;
+      letter-spacing: -3px;
+      text-transform: uppercase;
+      margin: 14px 0 22px
+    }
+
+    .section h2 em {
+      font-style: normal;
+      color: var(--accent)
+    }
+
+    .center {
+      text-align: center
+    }
+
+    .center .lead {
+      margin: 0 auto
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid #333;
+      padding: 24px
+    }
+
+    .card h3 {
+      font-size: 20px;
+      text-transform: uppercase;
+      margin: 12px 0
+    }
+
+    .card p {
+      font-size: 12px;
+      line-height: 1.8;
+      color: #aaa
+    }
+
+    .price {
+      font-size: 38px;
+      font-weight: 1000;
+      margin: 16px 0;
+      color: var(--accent)
+    }
+
+    .price small {
+      font-size: 11px;
+      color: #aaa;
+      font-weight: normal
+    }
+
+    .service {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      align-items: center;
+      border-bottom: 1px solid #333;
+      padding: 18px 0
+    }
+
+    .service h3 {
+      font-size: 15px;
+      text-transform: uppercase;
+      margin: 0 0 5px
+    }
+
+    .service p {
+      margin: 0;
+      color: #999;
+      font-size: 11px
+    }
+
+    .service strong {
+      font-size: 23px;
+      white-space: nowrap
+    }
+
+    .booking {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 32px
+    }
+
+    .calendar,
+    .bookingpanel {
+      background: #151515;
+      border: 1px solid #383838;
+      padding: 22px
+    }
+
+    .calhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px
+    }
+
+    .calhead button {
+      background: transparent;
+      color: white;
+      border: 1px solid #666;
+      padding: 8px 12px;
+      cursor: pointer
+    }
+
+    .week,
+    .days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px
+    }
+
+    .week div {
+      text-align: center;
+      color: #999;
+      font-size: 9px;
+      padding: 8px 0
+    }
+
+    .day {
+      min-height: 54px;
+      background: #202020;
+      border: 1px solid #393939;
+      color: white;
+      text-align: center;
+      padding: 8px 3px;
+      cursor: pointer
+    }
+
+    .day.selected,
+    .day:hover {
+      border-color: var(--accent);
+      background: #34312b
+    }
+
+    .day:disabled {
+      opacity: .2;
+      cursor: not-allowed
+    }
+
+    .day.open:after {
+      content: '•';
+      display: block;
+      color: var(--accent);
+      font-size: 16px;
+      line-height: 10px
+    }
+
+    .field {
+      margin-bottom: 13px
+    }
+
+    .field label {
+      display: block;
+      color: #aaa;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: bold;
+      margin-bottom: 7px
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      background: #090909;
+      color: white;
+      border: 1px solid #555;
+      padding: 13px;
+      font-size: 13px
+    }
+
+    textarea {
+      min-height: 85px
+    }
+
+    .notice {
+      display: none;
+      background: #eae7df;
+      color: #111;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 1.6
+    }
+
+    .cta {
+      background: #eae7df;
+      color: #111;
+      padding: 65px 7%
+    }
+
+    .cta h2 {
+      font-size: clamp(36px, 6vw, 64px);
+      letter-spacing: -3px;
+      line-height: .95
+    }
+
+    .cta p {
+      color: #444;
+      line-height: 1.8
+    }
+
+    .cta .eyebrow {
+      color: #75684f
+    }
+
+    footer {
+      padding: 35px 7%;
+      border-top: 1px solid #333
+    }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap
+    }
+
+    .footlinks {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: #aaa;
+      font-size: 10px
+    }
+
+    .fine {
+      color: #777;
+      font-size: 10px;
+      margin-top: 25px;
+      border-top: 1px solid #333;
+      padding-top: 15px
+    }
+
+    @media(max-width:720px) {
+      nav {
+        gap: 9px
+      }
+
+      nav a:not(.menuhome) {
+        display: none
+      }
+
+      .hero {
+        min-height: 500px;
+        padding: 60px 6%
+      }
+
+      .hero h1 {
+        letter-spacing: -3px
+      }
+
+      .section {
+        padding: 55px 6%
+      }
+
+      .grid,
+      .booking {
+        grid-template-columns: 1fr
+      }
+
+      .lookbook {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .lookbook img {
+        height: 220px
+      }
+
+      .calendar,
+      .bookingpanel {
+        padding: 14px
+      }
+
+      .day {
+        min-height: 47px
+      }
+    }
+
+    .official-logo {
+      width: 76px;
+      height: 70px
+    }
+
+    nav {
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end
+    }
+
+    nav a {
+      font-size: 9px
+    }
+    
+
+    .official-brand {
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+      line-height: 0
+    }
+
+    .official-logo {
+      display: block;
+      width: 108px;
+      height: 94px;
+      object-fit: contain;
+      object-position: center
+    }
+
+    .tag {
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: #aaa;
+      margin-left: 12px;
+      border-left: 1px solid #777;
+      padding-left: 12px;
+      display: inline-block;
+      line-height: 1.6;
+      white-space: nowrap
+    }
+
+    @media(max-width:760px) {
+
+      header,
+      .top {
+        gap: 10px;
+        align-items: center
+      }
+
+      .official-logo {
+        width: 76px;
+        height: 70px
+      }
+
+      .tag {
+        font-size: 7px;
+        letter-spacing: 1px;
+        margin-left: 6px;
+        padding-left: 7px
+      }
+
+      nav {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end
+      }
+
+      nav a {
+        font-size: 9px
+      }
+    }
+
+    /* Brand tagline alignment */
+    .official-brand {
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+      line-height: 0
+    }
+
+    .tag {
+      display: inline-block;
+      text-align: left;
+      margin-left: 5px;
+      padding-left: 0;
+      border-left: 0;
+      line-height: 1.35;
+      white-space: nowrap
+    }
+
+    @media(max-width:760px) {
+      .tag {
+        margin-left: 4px;
+        padding-left: 0;
+        text-align: left
+      }
+    }
+
+    /* Final brand lockup: larger crisp logo with tagline immediately beside it */
+    header .official-brand {
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+      line-height: 0;
+      margin: 0;
+      padding: 0
+    }
+
+    header .official-logo {
+      display: block;
+      width: 142px;
+      height: 132px;
+      max-width: none;
+      object-fit: contain;
+      object-position: center;
+      image-rendering: auto
+    }
+
+    header .tag {
+      display: inline-block;
+      flex: 0 0 auto;
+      text-align: left;
+      white-space: nowrap;
+      margin: 0 0 0 8px;
+      padding: 0;
+      border: 0;
+      line-height: 1.35;
+      font-size: 10px;
+      letter-spacing: 1.8px;
+      color: #aaa;
+      text-transform: uppercase
+    }
+
+    @media(max-width:760px) {
+      header .official-logo {
+        width: 104px;
+        height: 98px
+      }
+
+      header .tag {
+        font-size: 8px;
+        letter-spacing: 1px;
+        margin-left: 6px;
+        line-height: 1.35
+      }
+    }
+
+    /* Official 2717 logo — larger, clean and without a separate tagline */
+    header .official-brand {
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+      line-height: 0;
+      margin: 0;
+      padding: 0
+    }
+
+    header .official-logo {
+      display: block;
+      width: 220px;
+      height: 150px;
+      max-width: none;
+      object-fit: contain;
+      object-position: left center;
+      image-rendering: auto
+    }
+
+    header .tag {
+      display: none !important
+    }
+
+    @media(max-width:760px) {
+      header .official-logo {
+        width: 154px;
+        height: 108px
+      }
+    }
+
+    /* Updated official 2717 logo sizing */
+    header .official-brand {
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+      line-height: 0;
+      margin: 0;
+      padding: 0
+    }
+
+    header .official-logo {
+      display: block;
+      width: 270px;
+      height: 175px;
+      max-width: none;
+      object-fit: contain;
+      object-position: left center;
+      image-rendering: auto
+    }
+
+    @media(max-width:760px) {
+      header .official-logo {
+        width: 190px;
+        height: 125px
+      }
+    }
+
+
+
+
+    .ig-follow {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+      color: #999;
+      font-size: 9px;
+      letter-spacing: 2px
+    }
+
+    .ig-follow a {
+      color: var(--white);
+      font-weight: 900;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 5px
+    }
+
+    .ig-follow a:hover {
+      color: var(--accent)
+    }
+
+    /* 2717 Barbershop lookbook — three selectable carousel directions */
+    .lookbook-section {
+      overflow: hidden
+    }
+
+    .lookbook-chooser {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 30px auto 24px
+    }
+
+    .lookbook-choice {
+      border: 1px solid #555;
+      background: transparent;
+      color: #aaa;
+      padding: 12px 17px;
+      font-family: inherit;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: .25s ease
+    }
+
+    .lookbook-choice span {
+      color: #777;
+      margin-right: 8px
+    }
+
+    .lookbook-choice:hover,
+    .lookbook-choice[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #111
+    }
+
+    .lookbook-choice[aria-pressed="true"] span,
+    .lookbook-choice:hover span {
+      color: #111
+    }
+
+    .lookbook-stage {
+      --slide-width: 38%;
+      position: relative;
+      max-width: 1450px;
+      margin: 0 auto;
+      padding: 8px 0 18px
+    }
+
+    .lookbook-track {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 26px max(7vw, 28px) 34px;
+      scrollbar-width: none
+    }
+
+    .lookbook-track::-webkit-scrollbar {
+      display: none
+    }
+
+    .lookbook-slide {
+      position: relative;
+      flex: 0 0 var(--slide-width);
+      aspect-ratio: 4/5;
+      min-width: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid #383838;
+      background: #111;
+      cursor: zoom-in;
+      scroll-snap-align: center;
+      isolation: isolate;
+      transition: transform .55s cubic-bezier(.2, .7, .2, 1), border-color .35s, box-shadow .35s;
+    }
+
+    .lookbook-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .8s cubic-bezier(.2, .7, .2, 1), filter .55s ease;
+      filter: grayscale(.18)
+    }
+
+    .lookbook-slide:hover img,
+    .lookbook-slide:focus-visible img {
+      transform: scale(1.12);
+      filter: grayscale(0)
+    }
+
+    .lookbook-slide:after {
+      content: '';
+      position: absolute;
+      inset: 35% 0 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, .78));
+      pointer-events: none
+    }
+
+    .lookbook-slide-caption {
+      position: absolute;
+      z-index: 1;
+      left: 18px;
+      right: 18px;
+      bottom: 17px;
+      text-align: left;
+      color: #fff;
+      font-size: 9px;
+      letter-spacing: 2px;
+      font-weight: 900;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: end
+    }
+
+    .lookbook-slide-caption b {
+      font-size: 17px;
+      color: var(--accent)
+    }
+
+    .lookbook-slide:hover {
+      border-color: var(--accent);
+      box-shadow: 0 16px 45px #0009
+    }
+
+    /* Design 1 — cinematic spotlight */
+    .lookbook-stage[data-design="cinematic"] {
+      --slide-width: 40%
+    }
+
+    .lookbook-stage[data-design="cinematic"] .lookbook-slide {
+      transform: scale(.88);
+      opacity: .62;
+      filter: saturate(.75)
+    }
+
+    .lookbook-stage[data-design="cinematic"] .lookbook-slide.is-current {
+      transform: scale(1.04);
+      opacity: 1;
+      filter: none;
+      border-color: var(--accent);
+      box-shadow: 0 22px 55px #0009
+    }
+
+    .lookbook-stage[data-design="cinematic"] .lookbook-slide.is-current img {
+      filter: grayscale(0)
+    }
+
+    /* Design 2 — offset street/editorial stack */
+    .lookbook-stage[data-design="stacked"] {
+      --slide-width: 29%
+    }
+
+    .lookbook-stage[data-design="stacked"] .lookbook-track {
+      gap: 26px;
+      padding-top: 38px;
+      padding-bottom: 42px
+    }
+
+    .lookbook-stage[data-design="stacked"] .lookbook-slide {
+      aspect-ratio: 3/4;
+      border: 8px solid #181818;
+      outline: 1px solid #555;
+      transform: rotate(-2deg) translateY(8px);
+      box-shadow: 0 15px 28px #0008
+    }
+
+    .lookbook-stage[data-design="stacked"] .lookbook-slide:nth-child(even) {
+      transform: rotate(2.5deg) translateY(-8px)
+    }
+
+    .lookbook-stage[data-design="stacked"] .lookbook-slide.is-current {
+      transform: rotate(0) translateY(-12px) scale(1.04);
+      outline-color: var(--accent);
+      z-index: 2
+    }
+
+    /* Design 3 — clean wide filmstrip */
+    .lookbook-stage[data-design="filmstrip"] {
+      --slide-width: 33%
+    }
+
+    .lookbook-stage[data-design="filmstrip"] .lookbook-track {
+      gap: 10px;
+      padding-left: 5vw;
+      padding-right: 5vw
+    }
+
+    .lookbook-stage[data-design="filmstrip"] .lookbook-slide {
+      aspect-ratio: 16/10;
+      border: 0;
+      border-bottom: 3px solid #444
+    }
+
+    .lookbook-stage[data-design="filmstrip"] .lookbook-slide.is-current {
+      border-bottom-color: var(--accent);
+      transform: translateY(-7px)
+    }
+
+    .lookbook-stage[data-design="filmstrip"] .lookbook-slide-caption {
+      left: 14px;
+      bottom: 12px;
+      font-size: 8px
+    }
+
+    .lookbook-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      margin: 0 auto 8px
+    }
+
+    .lookbook-arrow {
+      width: 44px;
+      height: 44px;
+      border: 1px solid #555;
+      background: #111;
+      color: #fff;
+      font-size: 25px;
+      cursor: pointer;
+      transition: .2s
+    }
+
+    .lookbook-arrow:hover {
+      border-color: var(--accent);
+      color: var(--accent)
+    }
+
+    .lookbook-count {
+      min-width: 68px;
+      text-align: center;
+      color: #aaa;
+      font-size: 10px;
+      letter-spacing: 2px;
+      font-variant-numeric: tabular-nums
+    }
+
+    .lookbook-progress {
+      width: min(230px, 32vw);
+      height: 2px;
+      background: #383838;
+      overflow: hidden
+    }
+
+    .lookbook-progress span {
+      display: block;
+      height: 100%;
+      width: 10%;
+      background: var(--accent);
+      transition: width .25s
+    }
+
+    .lookbook-hint {
+      text-align: center;
+      color: #777;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin: 12px 0 0
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, .97);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 80px
+    }
+
+    .lightbox.is-open {
+      display: flex
+    }
+
+    .lightbox figure {
+      margin: 0;
+      max-width: min(1100px, 88vw);
+      max-height: 82vh;
+      text-align: center
+    }
+
+    .lightbox figure img {
+      display: block;
+      max-width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      margin: auto
+    }
+
+    .lightbox figcaption {
+      padding-top: 13px;
+      color: #aaa;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase
+    }
+
+    .lightbox-close,
+    .lightbox-nav {
+      position: absolute;
+      border: 1px solid #777;
+      background: #111;
+      color: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center
+    }
+
+    .lightbox-close {
+      top: 20px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      font-size: 30px
+    }
+
+    .lightbox-nav {
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 60px;
+      font-size: 42px;
+      line-height: 1
+    }
+
+    .lightbox-prev {
+      left: 20px
+    }
+
+    .lightbox-next {
+      right: 20px
+    }
+
+    .lightbox-close:hover,
+    .lightbox-nav:hover {
+      border-color: var(--accent);
+      color: var(--accent)
+    }
+
+    @media(max-width:760px) {
+      .lookbook-choice {
+        padding: 11px 12px;
+        font-size: 8px
+      }
+
+      .lookbook-stage {
+        --slide-width: 78% !important
+      }
+
+      .lookbook-stage[data-design="stacked"] {
+        --slide-width: 66% !important
+      }
+
+      .lookbook-stage[data-design="filmstrip"] {
+        --slide-width: 82% !important
+      }
+
+      .lookbook-track {
+        gap: 12px;
+        padding: 22px 11vw 30px
+      }
+
+      .lookbook-stage[data-design="stacked"] .lookbook-track {
+        gap: 17px
+      }
+
+      .lookbook-slide {
+        aspect-ratio: 4/5
+      }
+
+      .lookbook-stage[data-design="filmstrip"] .lookbook-slide {
+        aspect-ratio: 16/11
+      }
+
+      .lookbook-slide-caption {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        font-size: 8px
+      }
+
+      .lightbox {
+        padding: 55px 12px
+      }
+
+      .lightbox figure {
+        max-width: 100%;
+        max-height: 80vh
+      }
+
+      .lightbox figure img {
+        max-height: 70vh
+      }
+
+      .lightbox-nav {
+        width: 38px;
+        height: 48px;
+        font-size: 34px
+      }
+
+      .lightbox-prev {
+        left: 5px
+      }
+
+      .lightbox-next {
+        right: 5px
+      }
+
+      .lightbox-close {
+        top: 9px;
+        right: 9px;
+        width: 38px;
+        height: 38px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .lookbook-track {
+        scroll-behavior: auto
+      }
+
+      .lookbook-slide,
+      .lookbook-slide img,
+      .lookbook-choice {
+        transition: none
+      }
+    }
+    .team-card {
+    display: flex;
+    flex-direction: column;
+    max-width: 340px;
+    align-items: center;
+    background: #111;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+    height: 100%;
+    transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-6px);
+    border-color: #fff;
+}
+
+.team-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-width: 340px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    background: #111;
+    border: 1px solid #383838;
+    overflow: hidden;
+}
+
+.team-card:hover {
+    transform: translateY(-4px);
+    border-color: #fff;
+}
+
+.team-image {
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+    background: #222;
+}
+
+.team-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .5s ease;
+}
+
+.team-card:hover .team-image img {
+    transform: scale(1.04);
+}
+
+.team-info {
+    padding: 18px;
+    color: #fff;
+        text-align: center;
+
+}
+
+.team-role {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #aaa;
+    text-transform: uppercase;
+}
+
+.team-info h3 {
+    font-size: 21px;
+    margin: 9px 0 12px;
+    font-weight: 700;
+}
+
+.team-info h3 span {
+    color: #999;
+    font-weight: 400;
+}
+
+.team-info p {
+    color: #bbb;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+    .team-image {
+        height: 220px;
+    }
+
+    .team-info {
+        padding: 16px;
+    }
+}
+  </style>
+</head>
+
+<body>
+  <header><a class="brand official-brand" href="index.html" aria-label="2717 home"><img class="official-logo"
+        src="assets/logo_FINAL.png" alt="2717 Gym + Barber official logo"></a>
+    <nav><a class="menuhome" href="gym.html">2717 Gym</a><a href="#services">Services</a><a href="#booking">Book</a><a
+        href="#lookbook">Lookbook</a><a class="btn" href="#booking">Book a cut</a></nav>
+  </header>
+  <main>
+    <section class="hero" id="top">
+      <div>
+        <div class="eyebrow">2717 · Barbershop </div>
+        <h1>THE<br><span>ART OF</span><br>THE CUT.</h1>
+        <h2>Sharp cuts. Clean details. Good conversation.</h2>
+        <p>A place to reset, sharpen your style and leave feeling your best. Welcome to 2717 Barbershop</p>
+        <div class="actions"><a class="btn" href="#booking">Book your appointment</a><a class="btn ghost"
+            href="#services">View services</a></div>
+      </div>
+    </section>
+    <div class="strip">Precision · Craft · Community &nbsp; | &nbsp; Part of the 2717 family</div>
+    <section class="section" id="services">
+      <div class="center">
+        <div class="eyebrow">The menu</div>
+        <h2>GOOD GROOMING.<br><em>NO SHORTCUTS.</em></h2>
+        <p class="lead">Straightforward services, considered detail and a fresh finish. Choose your service and request
+          a time below.</p>
+      </div>
+      <div>
+      </div>
+    </br>
+      <!-- Ken Aperila Profile -->
+<div class="team-card">
+    <div class="team-image">
+        <img src="assets/lookbook/ken_profile.jpg" alt="Ken Aperila (Toof)">
+    </div>
+
+    <div class="team-info">
+        <span class="team-role">BARBER</span>
+
+        <h3>Ken Aperila <span>(Toof)</span></h3>
+
+        <p>
+            Ken is proficient in all types of cuts and fades, 
+            with 14 years of experience in the industry.
+        </p>
+
+        <p>
+            Although he has worked with many renowned individuals 
+            over his career, he values the relationships he has 
+            developed with his regular clientele equally.
+        </p>
+    </div>
+</div>
+      <div style="max-width:780px;margin:30px auto 0">
+        <div class="service">
+          <div>
+            <h3>Cut</h3>
+            <p>A tailored haircut with clean finishing details</p>
+          </div><strong>$65</strong>
+        </div>
+        <div class="service">
+          <div>
+            <h3>Cut &amp; Beard Trim</h3>
+            <p>A fresh cut paired with a clean, shaped beard</p>
+          </div><strong>$75</strong>
+        </div>
+        <p class="lead" style="font-size:10px;margin-top:18px">Prices are displayed in NZD.</p>
+      </div>
+    </section>
+    <section class="section alt" id="booking">
+      <div class="center">
+        <div class="eyebrow">Save your seat</div>
+        <h2>BOOK YOUR <em>FRESH CUT.</em></h2>
+        <p class="lead">Choose a date, select a service and preferred time, then send an appointment request.</p>
+      </div>
+      <div class="booking">
+        <div class="calendar">
+          <div class="calhead"><button id="prev" aria-label="Previous month">←</button>
+            <h3 id="month" style="text-transform:uppercase"></h3><button id="next" aria-label="Next month">→</button>
+          </div>
+          <div class="week">
+            <div>MON</div>
+            <div>TUE</div>
+            <div>WED</div>
+            <div>THU</div>
+            <div>FRI</div>
+            <div>SAT</div>
+            <div>SUN</div>
+          </div>
+          <div class="days" id="days"></div>
+          <p class="lead" style="font-size:10px;margin-top:14px">Calendar is a sample request calendar. Appointment
+            availability must be confirmed by the barber.</p>
+        </div>
+        <div class="bookingpanel">
+          <div class="eyebrow">Appointment request</div>
+          <h3 id="chosenDate">Choose a date</h3>
+          <form id="bookingForm">
+            <div class="field"><label>Service</label><select id="service" required>
+                <option value="">Choose a service</option>
+                <option>Cut — $65</option>
+                <option>Cut &amp; Beard Trim — $75</option>
+              </select></div>
+            <div class="field"><label>Preferred time</label><select id="time" required>
+                <option value="">Choose a time</option>
+                <option>9:00 AM</option>
+                <option>10:00 AM</option>
+                <option>11:00 AM</option>
+                <option>12:00 PM</option>
+                <option>1:00 PM</option>
+                <option>2:00 PM</option>
+                <option>3:00 PM</option>
+                <option>4:00 PM</option>
+                <option>5:00 PM</option>
+              </select></div>
+            <div class="field"><label>Your name</label><input id="name" required placeholder="Full name"></div>
+            <div class="field"><label>Phone</label><input id="phone" required type="tel" placeholder="Contact number">
+            </div>
+            <div class="field"><label>Email</label><input id="email" type="email" placeholder="you@email.com"></div>
+            <div class="field"><label>Anything we should know? (optional)</label><textarea id="message"
+                placeholder="Style request or notes"></textarea></div><button class="btn" type="submit">Request
+              appointment</button>
+            <div class="notice" id="notice"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+    <section class="section lookbook-section" id="lookbook">
+      <div class="center">
+        <div class="eyebrow">The craft. The detail. The finish.</div>
+        <h2>THE <em>LOOKBOOK.</em></h2>
+        <p class="lead">A closer look at the cuts and details from 2717 Barbershop. Choose a visual style, then
+          slide through the collection.</p>
+      </div>
+      <div class="lookbook-chooser" role="group" aria-label="Choose lookbook design">
+        <button class="lookbook-choice" type="button" data-lookbook-design="cinematic"
+          aria-pressed="true"><span>01</span> Cinematic</button>
+        <button class="lookbook-choice" type="button" data-lookbook-design="stacked"
+          aria-pressed="false"><span>02</span> Street Stack</button>
+        <button class="lookbook-choice" type="button" data-lookbook-design="filmstrip"
+          aria-pressed="false"><span>03</span> Filmstrip</button>
+      </div>
+      <div class="lookbook-stage" id="lookbookStage" data-design="cinematic">
+        <div class="lookbook-track" id="lookbookTrack" aria-label="Barbershop lookbook carousel">
+          <button class="lookbook-slide" type="button" data-lightbox-index="0" aria-label="View lookbook photo 1"><img
+              src="assets/lookbook/ken-lookbook-01.jpg" alt="2717 Barbershop  lookbook photo 1"
+              loading="lazy"><span class="lookbook-slide-caption"><span>KEN'S WORK / 01</span><b>↗</b></span></button>
+          <button class="lookbook-slide" type="button" data-lightbox-index="1" aria-label="View lookbook photo 2"><img
+              src="assets/lookbook/ken-lookbook-02.jpg" alt="2717 Barbershop  lookbook photo 2"
+              loading="lazy"><span class="lookbook-slide-caption"><span>KEN'S WORK / 02</span><b>↗</b></span></button>
+          <button class="lookbook-slide" type="button" data-lightbox-index="2" aria-label="View lookbook photo 3"><img
+              src="assets/lookbook/ken-lookbook-03.jpg" alt="2717 Barbershop  lookbook photo 3"
+              loading="lazy"><span class="lookbook-slide-caption"><span>KEN'S WORK / 03</span><b>↗</b></span></button>
+          <button class="lookbook-slide" type="button" data-lightbox-index="3" aria-label="View lookbook photo 4"><img
+              src="assets/lookbook/ken-lookbook-04.jpg" alt="2717 Barbershop  lookbook photo 4"
+              loading="lazy"><span class="lookbook-slide-caption"><span>KEN'S WORK / 04</span><b>↗</b></span></button>
+          <button class="lookbook-slide" type="button" data-lightbox-index="4" aria-label="View lookbook photo 5"><img
+              src="assets/lookbook/ken-lookbook-05.jpg" alt="2717 Barbershop  lookbook photo 5"
+              loading="lazy"><span class="lookbook-slide-caption"><span>KEN'S WORK / 05</span><b>↗</b></span></button>
+          <button class="lookbook-slide" type="button" data-lightbox-index="5" aria-label="View lookbook photo 6"><img
+              src="assets/lookbook/ken-lookbook-06.jpg" alt="2717 Barbershop  lookbook photo 6"
+              loading="lazy"><span class="lookbook-slide-caption"><span>KEN'S WORK / 06</span><b>↗</b></span></button>
+          <button class="lookbook-slide" type="button" data-lightbox-index="6" aria-label="View lookbook photo 7"><img
+              src="assets/lookbook/ken-lookbook-07.jpg" alt="2717 Barbershop  lookbook photo 7"
+              loading="lazy"><span class="lookbook-slide-caption"><span>KEN'S WORK / 07</span><b>↗</b></span></button>
+          <button class="lookbook-slide" type="button" data-lightbox-index="7" aria-label="View lookbook photo 8"><img
+              src="assets/lookbook/ken-lookbook-08.jpg" alt="2717 Barbershop  lookbook photo 8"
+              loading="lazy"><span class="lookbook-slide-caption"><span>KEN'S WORK / 08</span><b>↗</b></span></button>
+          <button class="lookbook-slide" type="button" data-lightbox-index="8" aria-label="View lookbook photo 9"><img
+              src="assets/lookbook/ken-lookbook-09.jpg" alt="2717 Barbershop  lookbook photo 9"
+              loading="lazy"><span class="lookbook-slide-caption"><span>KEN'S WORK / 09</span><b>↗</b></span></button>
+          <button class="lookbook-slide" type="button" data-lightbox-index="9" aria-label="View lookbook photo 10"><img
+              src="assets/lookbook/ken-lookbook-10.jpg" alt="2717 Barbershop  lookbook photo 10"
+              loading="lazy"><span class="lookbook-slide-caption"><span>KEN'S WORK / 10</span><b>↗</b></span></button>
+        </div>
+        <div class="lookbook-controls" aria-label="Lookbook carousel controls">
+          <button class="lookbook-arrow" id="lookbookPrev" type="button"
+            aria-label="Previous lookbook photos">‹</button>
+          <span class="lookbook-count" id="lookbookCount" aria-live="polite">01 / 10</span>
+          <div class="lookbook-progress" aria-hidden="true"><span id="lookbookProgress"></span></div>
+          <button class="lookbook-arrow" id="lookbookNext" type="button" aria-label="Next lookbook photos">›</button>
+        </div>
+      </div>
+      <p class="lookbook-hint">Hover to zoom · Select a photo to view full size</p>
+      <div class="ig-follow"><span>MORE FROM THE CHAIR</span><a href="https://www.instagram.com/" target="_blank"
+          rel="noopener noreferrer">FOLLOW US ON INSTAGRAM ↗</a></div>
+    </section>
+    <div class="lightbox" id="lookbookLightbox" role="dialog" aria-modal="true" aria-label="Lookbook photo viewer"
+      aria-hidden="true">
+      <button class="lightbox-close" type="button" aria-label="Close photo viewer">×</button>
+      <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photo">‹</button>
+      <figure><img id="lightboxImage" src="" alt="2717 Barbershop  lookbook photo">
+        <figcaption id="lightboxCaption"></figcaption>
+      </figure>
+      <button class="lightbox-nav lightbox-next" type="button" aria-label="Next photo">›</button>
+    </div>
+    <section class="cta">
+      <div class="eyebrow">Find us in the chair</div>
+      <h2>YOUR NEXT CUT<br>STARTS <span style="color:#75684f">HERE.</span></h2>
+      <p>Ready for a fresh look? Request your appointment and Ken will confirm the time with you.</p><a class="btn"
+        style="background:#111;color:#fff;border-color:#111" href="#booking">Book with Ken</a> &nbsp; <a class="btn"
+        style="background:transparent;color:#111;border-color:#777" href="gym.html">Back to 2717 Gym</a>
+    </section>
+  </main>
+  <footer>
+    <div class="foot">
+      <div>
+        <div class="brand">27<span style="color:#aaa">17</span></div>
+        <div class="eyebrow">BARBERSHOP </div>
+      </div>
+      <div class="footlinks"><a href="gym.html">2717 Gym</a><a href="#services">Services</a><a
+          href="#booking">Book</a><a href="#lookbook">Lookbook</a></div>
+    </div>
+    <div class="fine">Created by RegiMarcoso©. ALL RIGHTS RESERVED. &nbsp; · &nbsp; Precision · Craft · Community
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const stage = document.getElementById('lookbookStage'), track = document.getElementById('lookbookTrack');
+      if (stage && track) {
+        const slides = [...track.querySelectorAll('.lookbook-slide')], choices = [...document.querySelectorAll('[data-lookbook-design]')], count = document.getElementById('lookbookCount'), progress = document.getElementById('lookbookProgress');
+        let active = 0;
+        const clamp = n => Math.max(0, Math.min(slides.length - 1, n));
+        const update = () => { const center = track.scrollLeft + track.clientWidth / 2; let best = 0, dist = Infinity; slides.forEach((el, i) => { const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - center); if (d < dist) { dist = d; best = i } }); active = best; slides.forEach((el, i) => el.classList.toggle('is-current', i === active)); count.textContent = String(active + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0'); progress.style.width = ((active + 1) / slides.length * 100) + '%' };
+        const go = n => slides[clamp(n)].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        document.getElementById('lookbookPrev').addEventListener('click', () => go(active - 1)); document.getElementById('lookbookNext').addEventListener('click', () => go(active + 1));
+        track.addEventListener('scroll', () => { window.requestAnimationFrame(update) }, { passive: true });
+        choices.forEach(btn => btn.addEventListener('click', () => { stage.dataset.design = btn.dataset.lookbookDesign; choices.forEach(b => b.setAttribute('aria-pressed', String(b === btn))); go(active); update() }));
+        slides.forEach((el, i) => el.addEventListener('click', () => openLightbox(i))); update();
+      }
+      const lightbox = document.getElementById('lookbookLightbox'), lbImage = document.getElementById('lightboxImage'), lbCaption = document.getElementById('lightboxCaption');
+      const photoPaths = Array.from({ length: 10 }, (_, i) => 'assets/lookbook/ken-lookbook-' + String(i + 1).padStart(2, '0') + '.jpg'); let lightboxIndex = 0, lastFocus = null;
+      function showLightbox(i) { lightboxIndex = (i + 10) % 10; lbImage.src = photoPaths[lightboxIndex]; lbImage.alt = '2717 Barbershop  lookbook photo ' + (lightboxIndex + 1); lbCaption.textContent = 'KEN’S WORK / ' + String(lightboxIndex + 1).padStart(2, '0') + ' OF 10' }
+      function openLightbox(i) { if (!lightbox) return; lastFocus = document.activeElement; showLightbox(i); lightbox.classList.add('is-open'); lightbox.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; lightbox.querySelector('.lightbox-close').focus() }
+      function closeLightbox() { if (!lightbox) return; lightbox.classList.remove('is-open'); lightbox.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus() }
+      function stepLightbox(n) { showLightbox(lightboxIndex + n) }
+      if (lightbox) { lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox); lightbox.querySelector('.lightbox-prev').addEventListener('click', () => stepLightbox(-1)); lightbox.querySelector('.lightbox-next').addEventListener('click', () => stepLightbox(1)); lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox() }); document.addEventListener('keydown', e => { if (!lightbox.classList.contains('is-open')) return; if (e.key === 'Escape') closeLightbox(); if (e.key === 'ArrowLeft') stepLightbox(-1); if (e.key === 'ArrowRight') stepLightbox(1) }) }
+      const daysEl = document.getElementById('days'), monthEl = document.getElementById('month'), chosen = document.getElementById('chosenDate'); let view = new Date(); view.setDate(1); let selected = null; const pad = n => String(n).padStart(2, '0'), key = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, fmt = d => d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); function render() { daysEl.innerHTML = ''; monthEl.textContent = view.toLocaleDateString(undefined, { month: 'long', year: 'numeric' }); let offset = (new Date(view.getFullYear(), view.getMonth(), 1).getDay() + 6) % 7, total = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate(); for (let i = 0; i < offset; i++)daysEl.append(document.createElement('div')); for (let n = 1; n <= total; n++) { let d = new Date(view.getFullYear(), view.getMonth(), n), b = document.createElement('button'); b.type = 'button'; b.className = 'day' + (key(d) === (selected ? key(selected) : '') ? ' selected' : '') + ' open'; b.textContent = n; b.setAttribute('aria-label', fmt(d)); b.onclick = () => { selected = d; chosen.textContent = fmt(d); render() }; daysEl.append(b) } } document.getElementById('prev').onclick = () => { view.setMonth(view.getMonth() - 1); render() }; document.getElementById('next').onclick = () => { view.setMonth(view.getMonth() + 1); render() }; render(); document.getElementById('bookingForm').addEventListener('submit', e => { e.preventDefault(); if (!selected) { alert('Please choose an appointment date first.'); return } if (!e.currentTarget.reportValidity()) return; let msg = `Appointment request prepared for ${fmt(selected)}. This demo does not send or save bookings. Connect a booking platform or form service to receive real appointment requests.`; let n = document.getElementById('notice'); n.textContent = msg; n.style.display = 'block' })
+    })();
+  </script>
+</body>
+
+</html>
+
+<style>
+  /* 2717 official logo update */
+  header,
+  .top {
+    min-height: 95px;
+    height: 95px;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    box-sizing: border-box
+  }
+
+  header .official-brand,
+  .top .official-brand {
+    height: 95px;
+    display: flex;
+    align-items: center
+  }
+
+  header .official-logo,
+  .top .official-logo {
+    display: block;
+    width: 285px;
+    height: 88px;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: left center
+  }
+
+  @media(max-width:760px) {
+
+    header,
+    .top {
+      height: auto;
+      min-height: 82px;
+      padding-top: 8px !important;
+      padding-bottom: 8px !important
+    }
+
+    header .official-brand,
+    .top .official-brand {
+      height: 64px
+    }
+
+    header .official-logo,
+    .top .official-logo {
+      width: 190px;
+      height: 64px
+    }
+  }
+</style>

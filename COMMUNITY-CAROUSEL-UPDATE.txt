@@ -1,0 +1,13 @@
+2717 Community Carousel Update
+
+Updated gym.html with a new "The Community" section between Who We Are and Membership.
+Features:
+- Six locally hosted photos from the supplied gym and barbershop assets
+- Automatic rotation every 4.8 seconds
+- Previous/next controls and direct slide indicators
+- Pause on hover/focus, resume on exit
+- Touch swipe support on mobile
+- Respects reduced-motion preferences
+- Black-and-white cinematic presentation consistent with 2717 styling
+
+Open gym.html locally to preview. All image paths are relative to the project root.
