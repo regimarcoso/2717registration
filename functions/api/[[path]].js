@@ -336,66 +336,72 @@ export async function onRequest({ request, env }) {
   }
 
   // Admin login
+  
+  // Admin login
   if (path === "auth/login" && request.method === "POST") {
-    if (!env.SESSION_SECRET) {
-      return json({
-        error: "Admin security is not configured. Set SESSION_SECRET in Cloudflare Pages."
-      }, 503);
-    }
+    try {
+      console.log("2717 LOGIN: started");
 
-    const b = await body(request);
-
-    if (!b || typeof b.username !== "string" ||
-        typeof b.password !== "string") {
-      return json({
-        error: "Enter your username and password."
-      }, 400);
-    }
-
-    const row = await env.DB.prepare(
-      "SELECT * FROM admins WHERE username=?"
-    ).bind(b.username).first();
-
-    if (!row) {
-      return json({
-        error: "Invalid username or password."
-      }, 401);
-    }
-
-    const h = await pbkdf(b.password, unhex(row.password_salt));
-
-    if (h !== row.password_hash) {
-      return json({
-        error: "Invalid username or password."
-      }, 401);
-    }
-
-    const token = await sessionToken(
-      row.username,
-      env.SESSION_SECRET
-    );
-
-    return new Response(JSON.stringify({
-      ok: true,
-      mustChangePassword: !!row.must_change_password
-    }), {
-      headers: {
-        "content-type": "application/json",
-        "cache-control": "no-store",
-        "set-cookie": `2717_admin=${token}; HttpOnly; Secure; SameSite=Strict; Path=/api; Max-Age=28800`
+      if (!env.SESSION_SECRET) {
+        console.error("2717 LOGIN: SESSION_SECRET missing");
+        return json({ error: "Admin security is not configured." }, 503);
       }
-    });
+
+      const b = await body(request);
+
+      if (!b || typeof b.username !== "string" ||
+          typeof b.password !== "string") {
+        return json({ error: "Enter your username and password." }, 400);
+      }
+
+      console.log("2717 LOGIN: checking database");
+
+      const row = await env.DB.prepare(
+        "SELECT * FROM admins WHERE username=?"
+      ).bind(b.username).first();
+
+      if (!row) {
+        return json({ error: "Invalid username or password." }, 401);
+      }
+
+      console.log("2717 LOGIN: admin record found");
+
+      const salt = unhex(row.password_salt);
+      const h = await pbkdf(b.password, salt);
+
+      console.log("2717 LOGIN: password checked");
+
+      if (h !== row.password_hash) {
+        return json({ error: "Invalid username or password." }, 401);
+      }
+
+      const token = await sessionToken(
+        row.username,
+        env.SESSION_SECRET
+      );
+
+      console.log("2717 LOGIN: session created");
+
+      return new Response(JSON.stringify({
+        ok: true,
+        mustChangePassword: !!row.must_change_password
+      }), {
+        headers: {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "set-cookie": `2717_admin=${token}; HttpOnly; Secure; SameSite=Strict; Path=/api; Max-Age=28800`
+        }
+      });
+
+    } catch (error) {
+      console.error("2717 LOGIN ERROR:", error.message);
+      return json({
+        error: "Admin login failed.",
+        diagnostic: error.message
+      }, 500);
+    }
   }
 
-  // Admin logout
-  if (path === "auth/logout" && request.method === "POST") {
-    return new Response(JSON.stringify({ ok: true }), {
-      headers: {
-        "content-type": "application/json",
-        "set-cookie": "2717_admin=; HttpOnly; Secure; SameSite=Strict; Path=/api; Max-Age=0"
-      }
-    });
-  }
 
   // Check admin session
   if (path === "auth/me" && request.method === "GET") {
