@@ -90,10 +90,75 @@ function escapeHtml(value) {
   }[c]));
 }
 
+
 async function sendEmail(env, { to, subject, html, replyTo }) {
   if (!env.RESEND_API_KEY || !env.FROM_EMAIL) {
-    return { ok: false, error: "Email settings are incomplete." };
+    console.error("2717 email configuration missing:", {
+      hasApiKey: !!env.RESEND_API_KEY,
+      hasFromEmail: !!env.FROM_EMAIL
+    });
+
+    return {
+      ok: false,
+      error: "Email settings are incomplete."
+    };
   }
+
+  try {
+    console.log("2717 attempting email delivery:", {
+      to,
+      from: env.FROM_EMAIL,
+      subject
+    });
+
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${env.RESEND_API_KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        from: env.FROM_EMAIL,
+        to: [to],
+        subject,
+        html,
+        ...(replyTo ? { reply_to: replyTo } : {})
+      })
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      console.error("2717 Resend rejected email:", {
+        status: response.status,
+        result
+      });
+
+      return {
+        ok: false,
+        error: result.message || "Email provider rejected the message."
+      };
+    }
+
+    console.log("2717 email accepted by Resend:", {
+      id: result.id
+    });
+
+    return {
+      ok: true,
+      id: result.id || null
+    };
+
+  } catch (error) {
+    console.error("2717 email request failed:", error.message);
+
+    return {
+      ok: false,
+      error: "Email service unavailable."
+    };
+  }
+}
+
 
   try {
     const response = await fetch("https://api.resend.com/emails", {
