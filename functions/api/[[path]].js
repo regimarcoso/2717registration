@@ -188,7 +188,7 @@ async function sendEmail(env, { to, subject, html, replyTo }) {
     console.error("Email request failed:", error);
     return { ok: false, error: "Email service unavailable." };
   }
-}
+
 
 async function registerMember(request, env) {
   if (request.method !== "POST") {
