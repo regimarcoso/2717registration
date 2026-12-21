@@ -395,7 +395,6 @@ export async function onRequest({ request, env }) {
   return json({ error: "Not found" }, 404);
 }
 
-export async function onRequest({ request, env }) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/^\/api\/?/, "");
 
@@ -619,4 +618,3 @@ export async function onRequest({ request, env }) {
   }
 
   return json({ error: "Not found." }, 404);
-}
