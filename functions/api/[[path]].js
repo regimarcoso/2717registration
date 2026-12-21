@@ -325,7 +325,9 @@ export async function onRequest({ request, env }) {
   const path = url.pathname.replace(/^\/api\/?/, "");
 
   if (!env.DB) {
-    return json({ error: "Database is not configured. Follow SETUP-CLOUDFLARE.txt." }, 503);
+    return json({
+      error: "Database is not configured. Follow SETUP-CLOUDFLARE.txt."
+    }, 503);
   }
 
   // Public membership registration
@@ -336,26 +338,42 @@ export async function onRequest({ request, env }) {
   // Admin login
   if (path === "auth/login" && request.method === "POST") {
     if (!env.SESSION_SECRET) {
-      return json({ error: "Admin security is not configured. Set SESSION_SECRET in Cloudflare Pages." }, 503);
+      return json({
+        error: "Admin security is not configured. Set SESSION_SECRET in Cloudflare Pages."
+      }, 503);
     }
 
     const b = await body(request);
-    if (!b || typeof b.username !== "string" || typeof b.password !== "string") {
-      return json({ error: "Enter your username and password." }, 400);
+
+    if (!b || typeof b.username !== "string" ||
+        typeof b.password !== "string") {
+      return json({
+        error: "Enter your username and password."
+      }, 400);
     }
 
     const row = await env.DB.prepare(
       "SELECT * FROM admins WHERE username=?"
     ).bind(b.username).first();
 
-    if (!row) return json({ error: "Invalid username or password." }, 401);
-
-    const h = await pbkdf(b.password, unhex(row.password_salt));
-    if (h !== row.password_hash) {
-      return json({ error: "Invalid username or password." }, 401);
+    if (!row) {
+      return json({
+        error: "Invalid username or password."
+      }, 401);
     }
 
-    const token = await sessionToken(row.username, env.SESSION_SECRET);
+    const h = await pbkdf(b.password, unhex(row.password_salt));
+
+    if (h !== row.password_hash) {
+      return json({
+        error: "Invalid username or password."
+      }, 401);
+    }
+
+    const token = await sessionToken(
+      row.username,
+      env.SESSION_SECRET
+    );
 
     return new Response(JSON.stringify({
       ok: true,
@@ -369,6 +387,7 @@ export async function onRequest({ request, env }) {
     });
   }
 
+  // Admin logout
   if (path === "auth/logout" && request.method === "POST") {
     return new Response(JSON.stringify({ ok: true }), {
       headers: {
@@ -378,9 +397,13 @@ export async function onRequest({ request, env }) {
     });
   }
 
+  // Check admin session
   if (path === "auth/me" && request.method === "GET") {
     const a = await auth(request, env);
-    if (!a) return json({ authenticated: false }, 401);
+
+    if (!a) {
+      return json({ authenticated: false }, 401);
+    }
 
     const row = await env.DB.prepare(
       "SELECT must_change_password FROM admins WHERE username=?"
@@ -392,87 +415,21 @@ export async function onRequest({ request, env }) {
     });
   }
 
-  return json({ error: "Not found" }, 404);
-}
-
-  const url = new URL(request.url);
-  const path = url.pathname.replace(/^\/api\/?/, "");
-
-  if (!env.DB) {
-    return json({ error: "Database is not configured. Follow SETUP-CLOUDFLARE.txt." }, 503);
-  }
-
-  // Public membership registration
-  if (path === "register") {
-    return registerMember(request, env);
-  }
-
-  // Admin login
-  if (path === "auth/login" && request.method === "POST") {
-    if (!env.SESSION_SECRET) {
-      return json({ error: "Admin security is not configured. Set SESSION_SECRET in Cloudflare Pages." }, 503);
-    }
-
-    const b = await body(request);
-    if (!b || typeof b.username !== "string" || typeof b.password !== "string") {
-      return json({ error: "Enter your username and password." }, 400);
-    }
-
-    const row = await env.DB.prepare(
-      "SELECT * FROM admins WHERE username=?"
-    ).bind(b.username).first();
-
-    if (!row) return json({ error: "Invalid username or password." }, 401);
-
-    const h = await pbkdf(b.password, unhex(row.password_salt));
-    if (h !== row.password_hash) {
-      return json({ error: "Invalid username or password." }, 401);
-    }
-
-    const token = await sessionToken(row.username, env.SESSION_SECRET);
-
-    return new Response(JSON.stringify({
-      ok: true,
-      mustChangePassword: !!row.must_change_password
-    }), {
-      headers: {
-        "content-type": "application/json",
-        "cache-control": "no-store",
-        "set-cookie": `2717_admin=${token}; HttpOnly; Secure; SameSite=Strict; Path=/api; Max-Age=28800`
-      }
-    });
-  }
-
-  if (path === "auth/logout" && request.method === "POST") {
-    return new Response(JSON.stringify({ ok: true }), {
-      headers: {
-        "content-type": "application/json",
-        "set-cookie": "2717_admin=; HttpOnly; Secure; SameSite=Strict; Path=/api; Max-Age=0"
-      }
-    });
-  }
-
-  if (path === "auth/me" && request.method === "GET") {
-    const a = await auth(request, env);
-    if (!a) return json({ authenticated: false }, 401);
-
-    const row = await env.DB.prepare(
-      "SELECT must_change_password FROM admins WHERE username=?"
-    ).bind(a.u).first();
-
-    return json({
-      authenticated: true,
-      mustChangePassword: !!row?.must_change_password
-    });
-  }
-
+  // Change admin password
   if (path === "auth/password" && request.method === "POST") {
     const a = await auth(request, env);
-    if (!a) return json({ error: "Please sign in." }, 401);
+
+    if (!a) {
+      return json({ error: "Please sign in." }, 401);
+    }
 
     const b = await body(request);
-    if (!b || typeof b.password !== "string" || b.password.length < 12) {
-      return json({ error: "Use a password with at least 12 characters." }, 400);
+
+    if (!b || typeof b.password !== "string" ||
+        b.password.length < 12) {
+      return json({
+        error: "Use a password with at least 12 characters."
+      }, 400);
     }
 
     const salt = crypto.getRandomValues(new Uint8Array(16));
@@ -482,11 +439,16 @@ export async function onRequest({ request, env }) {
       UPDATE admins
       SET password_salt=?, password_hash=?, must_change_password=0
       WHERE username=?
-    `).bind(hex(salt), hash, a.u).run();
+    `).bind(
+      hex(salt),
+      hash,
+      a.u
+    ).run();
 
     return json({ ok: true });
   }
 
+  // Public website content
   if (path === "content" && request.method === "GET") {
     const rows = await env.DB.prepare(`
       SELECT id, category, title, data, enabled, sort_order
@@ -503,19 +465,30 @@ export async function onRequest({ request, env }) {
     });
   }
 
-  if (path === "admin/content" &&
-      (request.method === "GET" || request.method === "PUT")) {
+  // Admin content management
+  if (
+    path === "admin/content" &&
+    (request.method === "GET" || request.method === "PUT")
+  ) {
     const a = await auth(request, env);
-    if (!a) return json({ error: "Admin sign-in required." }, 401);
+
+    if (!a) {
+      return json({
+        error: "Admin sign-in required."
+      }, 401);
+    }
 
     const me = await env.DB.prepare(
       "SELECT must_change_password FROM admins WHERE username=?"
     ).bind(a.u).first();
 
     if (me?.must_change_password) {
-      return json({ error: "Change the temporary password before managing site content." }, 403);
+      return json({
+        error: "Change the temporary password before managing site content."
+      }, 403);
     }
 
+    // Retrieve content for admin
     if (request.method === "GET") {
       const rows = await env.DB.prepare(`
         SELECT id, category, title, data, enabled, sort_order
@@ -531,9 +504,13 @@ export async function onRequest({ request, env }) {
       });
     }
 
+    // Save content changes
     const b = await body(request);
+
     if (!b || !Array.isArray(b.items) || b.items.length > 100) {
-      return json({ error: "Invalid content update." }, 400);
+      return json({
+        error: "Invalid content update."
+      }, 400);
     }
 
     const stmts = [];
@@ -545,26 +522,37 @@ export async function onRequest({ request, env }) {
         typeof it.title !== "string" ||
         !it.title.trim()
       ) {
-        return json({ error: "Each item needs a valid category, ID and title." }, 400);
+        return json({
+          error: "Each item needs a valid category, ID and title."
+        }, 400);
       }
 
       const data = {
         description: String(it.description || "").slice(0, 5000),
+
         ...(it.price !== undefined ? {
           price: Number(it.price),
           unit: String(it.unit || " / week").slice(0, 30),
           tier: String(it.tier || "").slice(0, 100)
         } : {}),
+
         ...(it.image !== undefined ? {
           image: String(it.image).slice(0, 1500000)
         } : {}),
+
         ...(it.role !== undefined ? {
           role: String(it.role).slice(0, 120)
         } : {})
       };
 
-      if (data.image && data.image.startsWith("data:") && data.image.length > 1400000) {
-        return json({ error: "Please use an image under 1 MB." }, 400);
+      if (
+        data.image &&
+        data.image.startsWith("data:") &&
+        data.image.length > 1400000
+      ) {
+        return json({
+          error: "Please use an image under 1 MB."
+        }, 400);
       }
 
       stmts.push(env.DB.prepare(`
@@ -589,20 +577,31 @@ export async function onRequest({ request, env }) {
     }
 
     await env.DB.batch(stmts);
+
     return json({ ok: true });
   }
 
-  // Private registration records for the admin dashboard
-  if (path === "admin/registrations" && request.method === "GET") {
+  // Private registration records for admin dashboard
+  if (
+    path === "admin/registrations" &&
+    request.method === "GET"
+  ) {
     const a = await auth(request, env);
-    if (!a) return json({ error: "Admin sign-in required." }, 401);
+
+    if (!a) {
+      return json({
+        error: "Admin sign-in required."
+      }, 401);
+    }
 
     const me = await env.DB.prepare(
       "SELECT must_change_password FROM admins WHERE username=?"
     ).bind(a.u).first();
 
     if (me?.must_change_password) {
-      return json({ error: "Change the temporary password before viewing registrations." }, 403);
+      return json({
+        error: "Change the temporary password before viewing registrations."
+      }, 403);
     }
 
     const rows = await env.DB.prepare(`
@@ -614,7 +613,13 @@ export async function onRequest({ request, env }) {
       LIMIT 500
     `).all();
 
-    return json({ registrations: rows.results || [] });
+    return json({
+      registrations: rows.results || []
+    });
   }
 
-  return json({ error: "Not found." }, 404);
+  // Unknown API route
+  return json({
+    error: "Not found."
+  }, 404);
+}
