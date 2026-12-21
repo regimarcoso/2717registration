@@ -318,7 +318,82 @@ return json({
     ? "Your details have been saved. Please check your email for the InfluxApp signup link."
     : "Your details have been saved, but the confirmation email could not be sent yet. The 2717 team can follow up."
 });
+}
 
+export async function onRequest({ request, env }) {
+  const url = new URL(request.url);
+  const path = url.pathname.replace(/^\/api\/?/, "");
+
+  if (!env.DB) {
+    return json({ error: "Database is not configured. Follow SETUP-CLOUDFLARE.txt." }, 503);
+  }
+
+  // Public membership registration
+  if (path === "register") {
+    return registerMember(request, env);
+  }
+
+  // Admin login
+  if (path === "auth/login" && request.method === "POST") {
+    if (!env.SESSION_SECRET) {
+      return json({ error: "Admin security is not configured. Set SESSION_SECRET in Cloudflare Pages." }, 503);
+    }
+
+    const b = await body(request);
+    if (!b || typeof b.username !== "string" || typeof b.password !== "string") {
+      return json({ error: "Enter your username and password." }, 400);
+    }
+
+    const row = await env.DB.prepare(
+      "SELECT * FROM admins WHERE username=?"
+    ).bind(b.username).first();
+
+    if (!row) return json({ error: "Invalid username or password." }, 401);
+
+    const h = await pbkdf(b.password, unhex(row.password_salt));
+    if (h !== row.password_hash) {
+      return json({ error: "Invalid username or password." }, 401);
+    }
+
+    const token = await sessionToken(row.username, env.SESSION_SECRET);
+
+    return new Response(JSON.stringify({
+      ok: true,
+      mustChangePassword: !!row.must_change_password
+    }), {
+      headers: {
+        "content-type": "application/json",
+        "cache-control": "no-store",
+        "set-cookie": `2717_admin=${token}; HttpOnly; Secure; SameSite=Strict; Path=/api; Max-Age=28800`
+      }
+    });
+  }
+
+  if (path === "auth/logout" && request.method === "POST") {
+    return new Response(JSON.stringify({ ok: true }), {
+      headers: {
+        "content-type": "application/json",
+        "set-cookie": "2717_admin=; HttpOnly; Secure; SameSite=Strict; Path=/api; Max-Age=0"
+      }
+    });
+  }
+
+  if (path === "auth/me" && request.method === "GET") {
+    const a = await auth(request, env);
+    if (!a) return json({ authenticated: false }, 401);
+
+    const row = await env.DB.prepare(
+      "SELECT must_change_password FROM admins WHERE username=?"
+    ).bind(a.u).first();
+
+    return json({
+      authenticated: true,
+      mustChangePassword: !!row?.must_change_password
+    });
+  }
+
+  return json({ error: "Not found" }, 404);
+}
 
 export async function onRequest({ request, env }) {
   const url = new URL(request.url);
