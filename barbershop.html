@@ -1227,6 +1227,28 @@
         padding: 16px;
     }
 }
+
+    .calendar-legend { display:flex; flex-wrap:wrap; gap:12px; margin-top:15px; color:#aaa; font-size:10px; }
+    .calendar-legend span { display:flex; align-items:center; gap:6px; }
+    .legend-dot { width:9px; height:9px; border-radius:50%; display:inline-block; }
+    .legend-dot.available { background:#4c9a68; }
+    .legend-dot.booked { background:#b45b5b; }
+    .legend-dot.closed { background:#555; }
+    .day.available { background:#173322; border-color:#356b48; }
+    .day.available:after { content:'•'; display:block; color:#72c88e; font-size:16px; line-height:10px; }
+    .day.full { background:#3b2020; border-color:#754040; color:#ddd; cursor:not-allowed; }
+    .day.full:after { content:'•'; display:block; color:#e07b7b; font-size:16px; line-height:10px; }
+    .day.closed, .day.past { background:#181818; border-color:#292929; color:#666; cursor:not-allowed; opacity:.65; }
+    .day.selected { outline:2px solid var(--accent); outline-offset:1px; }
+    .field-help { display:block; margin-top:6px; color:#999; font-size:10px; line-height:1.5; }
+    .booking-honeypot { position:absolute!important; left:-10000px!important; width:1px!important; height:1px!important; overflow:hidden!important; }
+    .notice.error { background:#4a2020; color:#fff; }
+    .notice.success { background:#eae7df; color:#111; }
+    #bookingSubmit:disabled { opacity:.55; cursor:wait; }
+
+    header .official-brand { display:flex; align-items:center; flex:0 0 auto; line-height:0; height:95px; margin:0; padding:0; }
+    header .official-logo { display:block; width:285px; height:88px; max-width:100%; object-fit:contain; object-position:left center; }
+    @media(max-width:760px) { header .official-brand { height:64px; } header .official-logo { width:190px; height:64px; } }
   </style>
 </head>
 
@@ -1301,55 +1323,44 @@
       <div class="center">
         <div class="eyebrow">Save your seat</div>
         <h2>BOOK YOUR <em>FRESH CUT.</em></h2>
-        <p class="lead">Choose a date, select a service and preferred time, then send an appointment request.</p>
+        <p class="lead">Choose an available date and time. Your appointment is confirmed once your booking is successfully submitted.</p>
       </div>
       <div class="booking">
         <div class="calendar">
-          <div class="calhead"><button id="prev" aria-label="Previous month">←</button>
-            <h3 id="month" style="text-transform:uppercase"></h3><button id="next" aria-label="Next month">→</button>
+          <div class="calhead">
+            <button id="prev" type="button" aria-label="Previous month">←</button>
+            <h3 id="month" style="text-transform:uppercase"></h3>
+            <button id="next" type="button" aria-label="Next month">→</button>
           </div>
-          <div class="week">
-            <div>MON</div>
-            <div>TUE</div>
-            <div>WED</div>
-            <div>THU</div>
-            <div>FRI</div>
-            <div>SAT</div>
-            <div>SUN</div>
-          </div>
+          <div class="week"><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div><div>SUN</div></div>
           <div class="days" id="days"></div>
-          <p class="lead" style="font-size:10px;margin-top:14px">Calendar is a sample request calendar. Appointment
-            availability must be confirmed by the barber.</p>
+          <div class="calendar-legend">
+            <span><i class="legend-dot available"></i> Available</span>
+            <span><i class="legend-dot booked"></i> Fully booked</span>
+            <span><i class="legend-dot closed"></i> Closed / unavailable</span>
+          </div>
+          <p class="lead" style="font-size:10px;margin-top:14px">Appointments are available Monday–Saturday, 9:00 AM–5:00 PM. Each booking reserves one hour. Last appointment starts at 4:00 PM.</p>
         </div>
         <div class="bookingpanel">
-          <div class="eyebrow">Appointment request</div>
-          <h3 id="chosenDate">Choose a date</h3>
+          <div class="eyebrow">Appointment booking</div>
+          <h3 id="chosenDate">Choose an available date</h3>
           <form id="bookingForm">
-            <div class="field"><label>Service</label><select id="service" required>
-                <option value="">Choose a service</option>
-                <option>Cut — $65</option>
-                <option>Cut &amp; Beard Trim — $75</option>
-              </select></div>
-            <div class="field"><label>Preferred time</label><select id="time" required>
-                <option value="">Choose a time</option>
-                <option>9:00 AM</option>
-                <option>10:00 AM</option>
-                <option>11:00 AM</option>
-                <option>12:00 PM</option>
-                <option>1:00 PM</option>
-                <option>2:00 PM</option>
-                <option>3:00 PM</option>
-                <option>4:00 PM</option>
-                <option>5:00 PM</option>
-              </select></div>
-            <div class="field"><label>Your name</label><input id="name" required placeholder="Full name"></div>
-            <div class="field"><label>Phone</label><input id="phone" required type="tel" placeholder="Contact number">
-            </div>
-            <div class="field"><label>Email</label><input id="email" type="email" placeholder="you@email.com"></div>
-            <div class="field"><label>Anything we should know? (optional)</label><textarea id="message"
-                placeholder="Style request or notes"></textarea></div><button class="btn" type="submit">Request
-              appointment</button>
-            <div class="notice" id="notice"></div>
+            <div class="field"><label for="service">Service</label><select id="service" name="service" required>
+              <option value="">Choose a service</option>
+              <option value="cut">Cut — $65</option>
+              <option value="cut_beard">Cut &amp; Beard Trim — $75</option>
+            </select></div>
+            <div class="field"><label for="time">Available appointment time</label><select id="time" name="time" required disabled>
+              <option value="">Choose a date first</option>
+            </select><small class="field-help">Times shown are live availability. Booked times cannot be selected.</small></div>
+            <div class="field"><label for="name">Full name</label><input id="name" name="name" required autocomplete="name" placeholder="Full name" maxlength="120"></div>
+            <div class="field"><label for="address">New Zealand address</label><input id="address" name="address" required autocomplete="street-address" list="addressSuggestions" placeholder="Start typing your street address" maxlength="250"><datalist id="addressSuggestions"></datalist><small class="field-help">Start typing to see address suggestions. Please select or enter your full address.</small></div>
+            <div class="field"><label for="phone">NZ mobile number</label><input id="phone" name="phone" required type="tel" autocomplete="tel" placeholder="021 123 4567" pattern="[+0-9 ()-]{8,18}" maxlength="18"></div>
+            <div class="field"><label for="email">Email address</label><input id="email" name="email" required type="email" autocomplete="email" placeholder="you@email.com" maxlength="200"></div>
+            <div class="field"><label for="message">Anything we should know? (optional)</label><textarea id="message" name="message" placeholder="Style request or notes" maxlength="1000"></textarea></div>
+            <div class="booking-honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+            <button class="btn" id="bookingSubmit" type="submit">Confirm appointment</button>
+            <div class="notice" id="notice" role="status" aria-live="polite"></div>
           </form>
         </div>
       </div>
@@ -1464,60 +1475,122 @@
       function closeLightbox() { if (!lightbox) return; lightbox.classList.remove('is-open'); lightbox.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus() }
       function stepLightbox(n) { showLightbox(lightboxIndex + n) }
       if (lightbox) { lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox); lightbox.querySelector('.lightbox-prev').addEventListener('click', () => stepLightbox(-1)); lightbox.querySelector('.lightbox-next').addEventListener('click', () => stepLightbox(1)); lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox() }); document.addEventListener('keydown', e => { if (!lightbox.classList.contains('is-open')) return; if (e.key === 'Escape') closeLightbox(); if (e.key === 'ArrowLeft') stepLightbox(-1); if (e.key === 'ArrowRight') stepLightbox(1) }) }
-      const daysEl = document.getElementById('days'), monthEl = document.getElementById('month'), chosen = document.getElementById('chosenDate'); let view = new Date(); view.setDate(1); let selected = null; const pad = n => String(n).padStart(2, '0'), key = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, fmt = d => d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); function render() { daysEl.innerHTML = ''; monthEl.textContent = view.toLocaleDateString(undefined, { month: 'long', year: 'numeric' }); let offset = (new Date(view.getFullYear(), view.getMonth(), 1).getDay() + 6) % 7, total = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate(); for (let i = 0; i < offset; i++)daysEl.append(document.createElement('div')); for (let n = 1; n <= total; n++) { let d = new Date(view.getFullYear(), view.getMonth(), n), b = document.createElement('button'); b.type = 'button'; b.className = 'day' + (key(d) === (selected ? key(selected) : '') ? ' selected' : '') + ' open'; b.textContent = n; b.setAttribute('aria-label', fmt(d)); b.onclick = () => { selected = d; chosen.textContent = fmt(d); render() }; daysEl.append(b) } } document.getElementById('prev').onclick = () => { view.setMonth(view.getMonth() - 1); render() }; document.getElementById('next').onclick = () => { view.setMonth(view.getMonth() + 1); render() }; render(); document.getElementById('bookingForm').addEventListener('submit', e => { e.preventDefault(); if (!selected) { alert('Please choose an appointment date first.'); return } if (!e.currentTarget.reportValidity()) return; let msg = `Appointment request prepared for ${fmt(selected)}. This demo does not send or save bookings. Connect a booking platform or form service to receive real appointment requests.`; let n = document.getElementById('notice'); n.textContent = msg; n.style.display = 'block' })
+      // Live booking calendar. All times use New Zealand local dates.
+      const daysEl = document.getElementById('days');
+      const monthEl = document.getElementById('month');
+      const chosen = document.getElementById('chosenDate');
+      const timeSelect = document.getElementById('time');
+      const bookingForm = document.getElementById('bookingForm');
+      const notice = document.getElementById('notice');
+      const submitButton = document.getElementById('bookingSubmit');
+      const pad = n => String(n).padStart(2, '0');
+      const dateKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+      const formatDate = d => d.toLocaleDateString('en-NZ', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+      const slotTimes = ['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00'];
+      const timeLabel = t => { const [h,m] = t.split(':').map(Number); const ap = h < 12 ? 'AM' : 'PM'; return `${h%12 || 12}:${pad(m)} ${ap}`; };
+      let view = new Date(); view.setDate(1); view.setHours(12,0,0,0);
+      let selected = null;
+      let booked = new Set();
+      let monthBookings = [];
+      let loadingMonth = false;
+      const monthKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}`;
+      const isBusinessDay = d => d.getDay() >= 1 && d.getDay() <= 6;
+      const isPast = d => dateKey(d) < new Intl.DateTimeFormat('en-CA',{timeZone:'Pacific/Auckland',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+      const bookedKey = (date,time) => `${date}|${time}`;
+      function showNotice(message, kind='success') { notice.textContent = message; notice.className = `notice ${kind}`; notice.style.display = 'block'; }
+      function clearNotice() { notice.textContent=''; notice.style.display='none'; notice.className='notice'; }
+      function refreshBookedSet(rows) { booked = new Set(rows.map(r => bookedKey(r.booking_date,r.booking_time))); }
+      async function loadMonth() {
+        loadingMonth = true;
+        monthEl.textContent = view.toLocaleDateString('en-NZ',{month:'long',year:'numeric'}) + ' …';
+        try {
+          const res = await fetch(`/api/bookings?month=${encodeURIComponent(monthKey(view))}`, { headers:{'Accept':'application/json'}, cache:'no-store' });
+          const data = await res.json();
+          if (!res.ok || !data.success) throw new Error(data.error || 'Could not load appointment availability.');
+          monthBookings = data.bookings || [];
+          refreshBookedSet(monthBookings);
+          renderCalendar();
+          if (selected && monthKey(selected) === monthKey(view)) renderTimes();
+        } catch (err) {
+          monthEl.textContent = view.toLocaleDateString('en-NZ',{month:'long',year:'numeric'});
+          showNotice('We could not load live availability. Please refresh the page and try again.', 'error');
+        } finally { loadingMonth = false; }
+      }
+      function availableFor(d) { const k=dateKey(d); return slotTimes.filter(t => !booked.has(bookedKey(k,t))); }
+      function renderCalendar() {
+        daysEl.innerHTML='';
+        monthEl.textContent=view.toLocaleDateString('en-NZ',{month:'long',year:'numeric'});
+        const offset=(new Date(view.getFullYear(),view.getMonth(),1).getDay()+6)%7;
+        const total=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+        for(let i=0;i<offset;i++) daysEl.append(document.createElement('div'));
+        for(let n=1;n<=total;n++) {
+          const d=new Date(view.getFullYear(),view.getMonth(),n,12);
+          const b=document.createElement('button'); b.type='button'; b.className='day'; b.textContent=n; b.setAttribute('aria-label',formatDate(d));
+          const open=isBusinessDay(d) && !isPast(d);
+          const free=open ? availableFor(d).length : 0;
+          if (!open) { b.classList.add(isBusinessDay(d)?'past':'closed'); b.disabled=true; }
+          else if (free===0) { b.classList.add('full'); b.disabled=true; b.title='Fully booked'; }
+          else { b.classList.add('available'); b.title=`${free} appointment times available`; b.addEventListener('click',()=>{ selected=d; chosen.textContent=formatDate(d); clearNotice(); renderCalendar(); renderTimes(); }); }
+          if(selected && dateKey(selected)===dateKey(d)) b.classList.add('selected');
+          daysEl.append(b);
+        }
+      }
+      function renderTimes() {
+        timeSelect.innerHTML='';
+        const free=selected ? availableFor(selected) : [];
+        if(!selected) { timeSelect.add(new Option('Choose a date first','')); timeSelect.disabled=true; return; }
+        if(!free.length) { timeSelect.add(new Option('No times available','')); timeSelect.disabled=true; return; }
+        timeSelect.add(new Option('Choose an available time',''));
+        free.forEach(t=>timeSelect.add(new Option(timeLabel(t),t)));
+        timeSelect.disabled=false;
+      }
+      document.getElementById('prev').addEventListener('click',()=>{ view.setMonth(view.getMonth()-1); selected=null; chosen.textContent='Choose an available date'; renderTimes(); loadMonth(); });
+      document.getElementById('next').addEventListener('click',()=>{ view.setMonth(view.getMonth()+1); selected=null; chosen.textContent='Choose an available date'; renderTimes(); loadMonth(); });
+      renderTimes(); loadMonth();
+
+      // NZ address suggestions via the public OpenStreetMap-based Photon service.
+      const addressInput=document.getElementById('address');
+      const addressList=document.getElementById('addressSuggestions');
+      let addressTimer;
+      addressInput.addEventListener('input',()=>{
+        clearTimeout(addressTimer);
+        const q=addressInput.value.trim();
+        if(q.length<4) { addressList.innerHTML=''; return; }
+        addressTimer=setTimeout(async()=>{
+          try {
+            const url=`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=6&lang=en`;
+            const res=await fetch(url,{headers:{'Accept':'application/json'}});
+            if(!res.ok) return;
+            const data=await res.json(); addressList.innerHTML='';
+            (data.features||[]).filter(f=>String(f.properties.countrycode||'').toLowerCase()==='nz').forEach(f=>{
+              const p=f.properties; const parts=[p.housenumber,p.street,p.suburb,p.city||p.town||p.village,p.postcode,'New Zealand'].filter(Boolean);
+              const opt=document.createElement('option'); opt.value=[...new Set(parts)].join(', '); addressList.append(opt);
+            });
+          } catch (_) { /* Manual address entry remains available if lookup is unavailable. */ }
+        },350);
+      });
+
+      bookingForm.addEventListener('submit',async e=>{
+        e.preventDefault(); clearNotice();
+        if(!selected) { showNotice('Please choose an available date first.','error'); return; }
+        if(!timeSelect.value) { showNotice('Please choose an available appointment time.','error'); return; }
+        if(!bookingForm.reportValidity()) return;
+        const phone=document.getElementById('phone').value.replace(/[\s()-]/g,'');
+        if(!/^(?:\+64|0)2\d{7,9}$/.test(phone)) { showNotice('Please enter a valid New Zealand mobile number, for example 021 123 4567.','error'); return; }
+        const payload={ booking_date:dateKey(selected), booking_time:timeSelect.value, service:document.getElementById('service').value, full_name:document.getElementById('name').value.trim(), address:addressInput.value.trim(), phone, email:document.getElementById('email').value.trim(), notes:document.getElementById('message').value.trim(), website:document.getElementById('website').value };
+        submitButton.disabled=true; submitButton.textContent='Booking…';
+        try {
+          const res=await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
+          const data=await res.json();
+          if(res.status===409) { showNotice('Sorry, that time has just been booked. Please choose another available time.','error'); await loadMonth(); renderTimes(); return; }
+          if(!res.ok || !data.success) throw new Error(data.error||'Your booking could not be completed. Please try again.');
+          showNotice(data.customer_email_sent && data.admin_email_sent ? `Your appointment is confirmed for ${formatDate(selected)} at ${timeLabel(payload.booking_time)}. Confirmation emails have been sent.` : `Your appointment is saved for ${formatDate(selected)} at ${timeLabel(payload.booking_time)}, but an email could not be sent. Please contact the barbershop if you need confirmation.`, data.customer_email_sent && data.admin_email_sent ? 'success' : 'error');
+          bookingForm.reset(); selected=null; chosen.textContent='Choose an available date'; renderTimes(); await loadMonth();
+        } catch(err) { showNotice(err.message || 'Something went wrong. Please try again.','error'); }
+        finally { submitButton.disabled=false; submitButton.textContent='Confirm appointment'; }
+      });
     })();
   </script>
 </body>
 
 </html>
-
-<style>
-  /* 2717 official logo update */
-  header,
-  .top {
-    min-height: 95px;
-    height: 95px;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-    box-sizing: border-box
-  }
-
-  header .official-brand,
-  .top .official-brand {
-    height: 95px;
-    display: flex;
-    align-items: center
-  }
-
-  header .official-logo,
-  .top .official-logo {
-    display: block;
-    width: 285px;
-    height: 88px;
-    max-width: 100%;
-    object-fit: contain;
-    object-position: left center
-  }
-
-  @media(max-width:760px) {
-
-    header,
-    .top {
-      height: auto;
-      min-height: 82px;
-      padding-top: 8px !important;
-      padding-bottom: 8px !important
-    }
-
-    header .official-brand,
-    .top .official-brand {
-      height: 64px
-    }
-
-    header .official-logo,
-    .top .official-logo {
-      width: 190px;
-      height: 64px
-    }
-  }
-</style>
